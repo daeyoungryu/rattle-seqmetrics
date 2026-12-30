@@ -3,8 +3,8 @@ include PROOFS.md
 include BENCHMARKS.md
 recursive-include engine *.rt *.antt
 recursive-include tests *.py
-recursive-include benchmarks *.py *.json
-recursive-include scripts *.sh
+recursive-include benchmarks *.py *.json *.md
+recursive-include scripts *.sh *.py
 exclude rattle_seqmetrics/_seqmetrics
 prune rattle_seqmetrics/notices
 recursive-include survey *.py *.md *.csv
