@@ -1,0 +1,91 @@
+// SPDX-License-Identifier: MIT
+#![dialect(Rust)]
+use crate::{emit, fit};
+
+// Single-bin MaxRects best short side fit, in input order.
+// Free spaces are half-open boxes [x, right) x [y, top).
+type Space = (u32, u32, u32, u32);
+
+fn choose(free: &[Space], w: u32, h: u32, rotation: bool) -> Space {
+    let mut score = u32::MAX;
+    let mut best = (0, 0, 0, 0);
+    // All non-rotated candidates precede every rotated candidate on ties.
+    let turns = if rotation && w != h { 2 } else { 1 };
+    for turn in 0..turns {
+        let (width, height) = if turn == 0 { (w, h) } else { (h, w) };
+        for &(x, y, right, top) in free {
+            let r = x + width;
+            let t = y + height;
+            if r <= right && t <= top {
+                let dx = right - r;
+                let dy = top - t;
+                if fit::improves(dx, dy, score) {
+                    score = dx.min(dy);
+                    best = (x, y, r, t);
+                    if score == 0 { return best; }
+                }
+            }
+        }
+    }
+    best
+}
+
+// Preserve the order of surviving spaces, including the left, right, top,
+// bottom order of fragments. Only fresh fragments can become redundant:
+// an untouched maximal box was not contained in any previous box, so it
+// cannot be contained in a subset of one either.
+fn occupy(free: &mut Vec<Space>, next: &mut Vec<Space>, fresh: &mut Vec<usize>, used: Space) {
+    let (x, y, r, t) = used;
+    next.clear();
+    fresh.clear();
+    for &(l, b, right, top) in free.iter() {
+        if r <= l || x >= right || t <= b || y >= top {
+            next.push((l, b, right, top));
+        } else {
+            let first = next.len();
+            if x > l { next.push((l, b, x, top)); }
+            if r < right { next.push((r, b, right, top)); }
+            if t < top { next.push((l, t, right, top)); }
+            if y > b { next.push((l, b, right, y)); }
+            for i in first..next.len() { fresh.push(i); }
+        }
+    }
+    for &i in fresh.iter() {
+        let (l, b, r, t) = next[i];
+        for j in 0..next.len() {
+            let (x0, y0, x1, y1) = next[j];
+            if i != j && x0 <= l && y0 <= b && x1 >= r && y1 >= t {
+                // Containment is transitive. Removing a redundant box now
+                // still leaves a larger representative for later checks.
+                next[i] = (0, 0, 0, 0);
+                break;
+            }
+        }
+    }
+    free.clear();
+    for &space in next.iter() {
+        if space.2 != 0 { free.push(space); }
+    }
+}
+
+pub fn run(a: &[u32], b: &[u32], out: &mut Vec<u8>) -> bool {
+    if a.len() != 3 || a[2] > 1 || b.len() > 8192 || b.len() % 2 != 0 { return false; }
+    if a[0] == 0 || a[0] > 32767 || a[1] == 0 || a[1] > 32767 { return false; }
+    for &d in b {
+        if d == 0 || d > 32767 { return false; }
+    }
+    let mut free = vec![(0, 0, a[0], a[1])];
+    let mut next = Vec::new();
+    let mut fresh = Vec::new();
+    for pair in b.chunks_exact(2) {
+        let used = choose(&free, pair[0], pair[1], a[2] == 1);
+        let (x, y, r, t) = used;
+        emit(out, x);
+        emit(out, y);
+        emit(out, r - x);
+        emit(out, t - y);
+        // The zero box signals rejection. It consumes no bin space.
+        if r != 0 { occupy(&mut free, &mut next, &mut fresh, used); }
+    }
+    true
+}
