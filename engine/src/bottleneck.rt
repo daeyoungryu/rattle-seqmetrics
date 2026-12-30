@@ -1,0 +1,17 @@
+#![dialect(Rattle)]
+
+// A path arriving at this cell via the cheapest of three predecessors
+// must still pay at least the current squared separation.
+#[total]
+pub fn step(up: u32, diag: u32, left: u32, cost: u32) -> u32
+    ensures { up ≤ diag → up ≤ left → cost ≤ up → result ≡ up }
+    ensures { diag ≤ up → diag ≤ left → cost ≤ diag → result ≡ diag }
+    ensures { left ≤ up → left ≤ diag → cost ≤ left → result ≡ left }
+    ensures { up ≤ cost → result ≡ cost }
+    ensures { diag ≤ cost → result ≡ cost }
+    ensures { left ≤ cost → result ≡ cost }
+{
+    let best = if up < diag { up } else { diag };
+    let prior = if best < left { best } else { left };
+    if prior < cost { cost } else { prior }
+}
