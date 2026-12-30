@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rattle-seqmetrics"
+version = "0.2.0"
+description = "Batch sequence, trajectory, packing, spreadsheet and graph operations with a Rattle worker"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+
+[project.optional-dependencies]
+test = [
+  "pytest>=8",
+  "textdistance==4.6.3",
+  "rouge-score==0.1.2",
+  "frechetdist==0.6",
+  "RapidFuzz==4.0.1",
+  "Shapely==2.2.0",
+  "networkx==3.7",
+  "openpyxl==3.1.5",
+  "more-itertools==11.2.1",
+  "isodate==0.7.2",
+  "python-dateutil==4.0.0",
+  "XlsxWriter==3.3.7",
+  "rectpack==0.2.2",
+  "rainflow==3.3.0",
+]
+
+[tool.setuptools]
+packages = ["rattle_seqmetrics"]
+include-package-data = false
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "PLW1510", "RUF022"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
