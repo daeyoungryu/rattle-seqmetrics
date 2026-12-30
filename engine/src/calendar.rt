@@ -1,0 +1,48 @@
+// SPDX-License-Identifier: MIT
+#![dialect(Rust)]
+
+// Strict ISO calendar dates. Newlines preserve boundaries even when the
+// caller accidentally supplies two bad fields with a valid combined length.
+fn digit(x: u8) -> u32 { (x - 48) as u32 }
+
+pub fn run(words: &[u32], out: &mut Vec<u8>) -> bool {
+    let mut field = [0u8; 11];
+    let mut used = 0usize;
+    let mut padding = 0usize;
+    for &word in words {
+        for byte in word.to_le_bytes() {
+            if byte == 0 {
+                padding += 1;
+                if padding > 3 || used != 0 { return false; }
+                continue;
+            }
+            if padding != 0 { return false; }
+            if used == 4 || used == 7 {
+                if byte != 45 { return false; }
+            } else if used == 10 {
+                if byte != 10 { return false; }
+            } else if byte < 48 || byte > 57 {
+                return false;
+            }
+            field[used] = byte;
+            used += 1;
+            if used == 11 {
+                let year = digit(field[0])*1000 + digit(field[1])*100
+                    + digit(field[2])*10 + digit(field[3]);
+                let month = digit(field[5])*10 + digit(field[6]);
+                let day = digit(field[8])*10 + digit(field[9]);
+                if year == 0 || month == 0 || month > 12 || day == 0 { return false; }
+                let leap = year % 4 == 0 && (year % 100 != 0 || year % 400 == 0);
+                let end = if month == 2 {
+                    if leap { 29 } else { 28 }
+                } else if month == 4 || month == 6 || month == 9 || month == 11 { 30 } else { 31 };
+                if day > end { return false; }
+                out.extend_from_slice(&(year as u16).to_le_bytes());
+                out.push(month as u8);
+                out.push(day as u8);
+                used = 0;
+            }
+        }
+    }
+    used == 0
+}
