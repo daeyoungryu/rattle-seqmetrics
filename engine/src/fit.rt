@@ -1,0 +1,13 @@
+// SPDX-License-Identifier: MIT
+#![dialect(Rattle)]
+
+// For an already feasible placement, minimize the shorter leftover side.
+// A tie keeps the earlier choice, including its orientation.
+#[total]
+pub fn improves(dx: u32, dy: u32, incumbent: u32) -> bool
+    ensures { dx < incumbent → result ≡ true }
+    ensures { dy < incumbent → result ≡ true }
+    ensures { incumbent ≤ dx → incumbent ≤ dy → result ≡ false }
+{
+    dx < incumbent || dy < incumbent
+}
