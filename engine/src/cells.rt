@@ -1,0 +1,39 @@
+// SPDX-License-Identifier: MIT
+#![dialect(Rust)]
+use crate::emit;
+
+// Bare A1 addresses. A row of zero marks the column-reading state.
+// Bounds are checked after each digit, so the next multiply fits u32.
+pub fn run(a: &[u32], out: &mut Vec<u8>) -> bool {
+    let mut col = 0u32;
+    let mut row = 0u32;
+    let mut padding = 0u32;
+    for &word in a {
+        for byte in word.to_le_bytes() {
+            if byte == 0 {
+                padding += 1;
+                if padding > 3 { return false; }
+            } else if padding != 0 {
+                return false;
+            } else if byte == 10 {
+                if row == 0 { return false; }
+                emit(out, row);
+                emit(out, col);
+                col = 0;
+                row = 0;
+            } else if byte >= 48 && byte <= 57 {
+                if col == 0 || (row == 0 && byte == 48) { return false; }
+                row = row * 10 + (byte - 48) as u32;
+                if row > 1048576 { return false; }
+            } else {
+                // Fold ASCII lowercase into uppercase, then decode bijective base 26.
+                let upper = byte & 223;
+                if row != 0 || upper < 65 || upper > 90 { return false; }
+                col = col * 26 + (upper - 64) as u32;
+                if col > 16384 { return false; }
+            }
+        }
+    }
+    // Incomplete final addresses cannot be terminated by padding.
+    col == 0 && row == 0
+}
