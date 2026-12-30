@@ -1,0 +1,54 @@
+// SPDX-License-Identifier: MIT
+#![dialect(Rust)]
+use crate::{emit, reversal};
+
+fn record(out: &mut Vec<u8>, i: usize, j: usize, halves: u32) {
+    emit(out, i as u32);
+    emit(out, j as u32);
+    emit(out, halves);
+}
+
+// Keep the new point outside the stack until all closures it triggers
+// have been emitted. Only a closure touching the first point is a half.
+fn visit(a: &[u32], stack: &mut Vec<usize>, k: usize, out: &mut Vec<u8>) {
+    while stack.len() >= 2 {
+        let end = stack.len();
+        let i = stack[end - 2];
+        let j = stack[end - 1];
+        if !reversal::closes(a[i].abs_diff(a[j]), a[j].abs_diff(a[k])) {
+            break;
+        }
+        if end == 2 {
+            record(out, i, j, 1);
+            stack[0] = j;
+            stack.truncate(1);
+        } else {
+            record(out, i, j, 2);
+            stack.truncate(end - 2);
+        }
+    }
+    stack.push(k);
+}
+
+pub fn run(a: &[u32], out: &mut Vec<u8>) -> bool {
+    if a.len() > 1000000 { return false; }
+    for &v in a { if v > 2000000000 { return false; } }
+    // In rainflow 3.3.0 two samples already form one half cycle.
+    if a.len() < 2 { return true; }
+    let mut stack = vec![0usize];
+    let mut before = a[0];
+    for k in 1..a.len() - 1 {
+        // Use the last sample of an interior plateau as its index.
+        if a[k] != a[k + 1] {
+            if reversal::turn(before, a[k], a[k + 1]) {
+                visit(a, &mut stack, k, out);
+            }
+            before = a[k];
+        }
+    }
+    visit(a, &mut stack, a.len() - 1, out);
+    for k in 1..stack.len() {
+        record(out, stack[k - 1], stack[k], 1);
+    }
+    true
+}

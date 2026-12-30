@@ -1,0 +1,40 @@
+// SPDX-License-Identifier: MIT
+#![dialect(Rust)]
+
+// Store each undirected edge once, from lower to higher node. For u<v<w
+// the triangle is seen only when visiting u and intersecting with v.
+// Repeated edges are collapsed and self-loops have no effect.
+pub fn run(meta: &[u32], edges: &[u32], out: &mut Vec<u8>) -> bool {
+    if meta.len() != 1 || meta[0] > 65536 || edges.len() % 2 != 0 { return false; }
+    let n = meta[0] as usize;
+    let mut next: Vec<Vec<usize>> = Vec::with_capacity(n);
+    for _ in 0..n { next.push(Vec::new()); }
+    for pair in edges.chunks_exact(2) {
+        let u = pair[0] as usize;
+        let v = pair[1] as usize;
+        if u >= n || v >= n { return false; }
+        if u < v { next[u].push(v); }
+        if v < u { next[v].push(u); }
+    }
+    for row in &mut next {
+        row.sort_unstable();
+        row.dedup();
+    }
+    let mut count = vec![0u32; n];
+    // The tag u + 1 avoids clearing a length-n membership table per node.
+    let mut tags = vec![0usize; n];
+    for u in 0..n {
+        for &v in &next[u] { tags[v] = u + 1; }
+        for &v in &next[u] {
+            for &w in &next[v] {
+                if tags[w] == u + 1 {
+                    count[u] += 1;
+                    count[v] += 1;
+                    count[w] += 1;
+                }
+            }
+        }
+    }
+    for c in count { crate::emit(out, c); }
+    true
+}

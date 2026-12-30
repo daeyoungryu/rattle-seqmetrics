@@ -1,0 +1,301 @@
+rank,project,downloads_2026_11,decision,category_or_task,rationale,reference
+1,boto3,2441414355,defer,io,"Network, storage or process latency may dominate. Isolate CPU work on local data first.",https://pypi.org/project/boto3/
+2,packaging,1960895939,review,Version.release,Extract numeric components of canonical dotted releases. Full PEP 440 normalization is a different task.,https://packaging.pypa.io/en/stable/version.html
+3,typing-extensions,1796281977,defer,support,"Types, compatibility helpers or bundled data offer little repeated computation by themselves.",https://pypi.org/project/typing-extensions/
+4,certifi,1718791262,exclude,excluded,Outside the scope of this performance survey.,https://pypi.org/project/certifi/
+5,idna,1693170010,defer,parsing,"A port needs fixtures for grammar, error behavior and Python object construction.",https://pypi.org/project/idna/
+6,urllib3,1580136593,defer,io,"Network, storage or process latency may dominate. Isolate CPU work on local data first.",https://pypi.org/project/urllib3/
+7,charset-normalizer,1527784869,defer,native,Compare against existing compiled paths before proposing a standalone worker.,https://pypi.org/project/charset-normalizer/
+8,requests,1475670244,defer,io,"Network, storage or process latency may dominate. Isolate CPU work on local data first.",https://pypi.org/project/requests/
+9,cryptography,1361212430,exclude,excluded,Outside the scope of this performance survey.,https://pypi.org/project/cryptography/
+10,pyyaml,1324717329,defer,native,Compare against existing compiled paths before proposing a standalone worker.,https://pypi.org/project/pyyaml/
+11,pluggy,1322867461,defer,runtime,"Python callbacks, object state or scheduling are integral to typical calls.",https://pypi.org/project/pluggy/
+12,cffi,1273720277,defer,native,Compare against existing compiled paths before proposing a standalone worker.,https://pypi.org/project/cffi/
+13,python-dateutil,1225542934,review,isoparse,"A fixed ISO date path overlaps isodate. Date-time, offset and alternate date forms expand the scope.",https://dateutil.readthedocs.io/en/stable/parser.html
+14,pycparser,1209975803,defer,parsing,"A port needs fixtures for grammar, error behavior and Python object construction.",https://pypi.org/project/pycparser/
+15,pygments,1205463114,defer,parsing,"A port needs fixtures for grammar, error behavior and Python object construction.",https://pypi.org/project/pygments/
+16,pydantic,1203961519,defer,native,Compare against existing compiled paths before proposing a standalone worker.,https://pypi.org/project/pydantic/
+17,pydantic-core,1182786342,defer,native,Compare against existing compiled paths before proposing a standalone worker.,https://pypi.org/project/pydantic-core/
+18,numpy,1152163457,defer,native,Compare against existing compiled paths before proposing a standalone worker.,https://pypi.org/project/numpy/
+19,click,1135332681,review,wrap_text,"Investigate repeated paragraph wrapping. Indentation, whitespace and paragraph rules complicate parity.",https://click.palletsprojects.com/en/stable/api/
+20,setuptools,1098034254,defer,tools,"Measure an isolated operation separately from tooling startup, discovery and file access.",https://pypi.org/project/setuptools/
+21,anyio,1093549692,defer,runtime,"Python callbacks, object state or scheduling are integral to typical calls.",https://pypi.org/project/anyio/
+22,typing-inspection,1051475552,defer,support,"Types, compatibility helpers or bundled data offer little repeated computation by themselves.",https://pypi.org/project/typing-inspection/
+23,annotated-types,1044575753,defer,support,"Types, compatibility helpers or bundled data offer little repeated computation by themselves.",https://pypi.org/project/annotated-types/
+24,pytest,1007568887,defer,tools,"Measure an isolated operation separately from tooling startup, discovery and file access.",https://pypi.org/project/pytest/
+25,h11,1001503910,defer,parsing,"A port needs fixtures for grammar, error behavior and Python object construction.",https://pypi.org/project/h11/
+26,iniconfig,981149321,defer,parsing,"A port needs fixtures for grammar, error behavior and Python object construction.",https://pypi.org/project/iniconfig/
+27,botocore,973554306,defer,io,"Network, storage or process latency may dominate. Isolate CPU work on local data first.",https://pypi.org/project/botocore/
+28,six,969905103,defer,support,"Types, compatibility helpers or bundled data offer little repeated computation by themselves.",https://pypi.org/project/six/
+29,attrs,928806237,defer,support,"Types, compatibility helpers or bundled data offer little repeated computation by themselves.",https://pypi.org/project/attrs/
+30,markupsafe,844835786,defer,native,Compare against existing compiled paths before proposing a standalone worker.,https://pypi.org/project/markupsafe/
+31,httpx,836336898,defer,io,"Network, storage or process latency may dominate. Isolate CPU work on local data first.",https://pypi.org/project/httpx/
+32,httpcore,823069265,defer,io,"Network, storage or process latency may dominate. Isolate CPU work on local data first.",https://pypi.org/project/httpcore/
+33,protobuf,787934693,defer,native,Compare against existing compiled paths before proposing a standalone worker.,https://pypi.org/project/protobuf/
+34,python-dotenv,768887110,defer,parsing,"A port needs fixtures for grammar, error behavior and Python object construction.",https://pypi.org/project/python-dotenv/
+35,pyjwt,752328611,exclude,excluded,Outside the scope of this performance survey.,https://pypi.org/project/pyjwt/
+36,s3transfer,747685283,defer,io,"Network, storage or process latency may dominate. Isolate CPU work on local data first.",https://pypi.org/project/s3transfer/
+37,opentelemetry-api,735312907,defer,runtime,"Python callbacks, object state or scheduling are integral to typical calls.",https://pypi.org/project/opentelemetry-api/
+38,tzdata,733952532,defer,support,"Types, compatibility helpers or bundled data offer little repeated computation by themselves.",https://pypi.org/project/tzdata/
+39,starlette,721341273,defer,io,"Network, storage or process latency may dominate. Isolate CPU work on local data first.",https://pypi.org/project/starlette/
+40,pandas,714859920,defer,native,Compare against existing compiled paths before proposing a standalone worker.,https://pypi.org/project/pandas/
+41,pillow,714619152,defer,native,Compare against existing compiled paths before proposing a standalone worker.,https://pypi.org/project/pillow/
+42,jinja2,702414073,defer,parsing,"A port needs fixtures for grammar, error behavior and Python object construction.",https://pypi.org/project/jinja2/
+43,uvicorn,698214538,defer,io,"Network, storage or process latency may dominate. Isolate CPU work on local data first.",https://pypi.org/project/uvicorn/
+44,rpds-py,689485580,defer,native,Compare against existing compiled paths before proposing a standalone worker.,https://pypi.org/project/rpds-py/
+45,jsonschema,678388946,defer,parsing,"A port needs fixtures for grammar, error behavior and Python object construction.",https://pypi.org/project/jsonschema/
+46,platformdirs,670447798,defer,support,"Types, compatibility helpers or bundled data offer little repeated computation by themselves.",https://pypi.org/project/platformdirs/
+47,referencing,649095064,defer,parsing,"A port needs fixtures for grammar, error behavior and Python object construction.",https://pypi.org/project/referencing/
+48,jsonschema-specifications,645716738,defer,support,"Types, compatibility helpers or bundled data offer little repeated computation by themselves.",https://pypi.org/project/jsonschema-specifications/
+49,pathspec,634532780,defer,parsing,"A port needs fixtures for grammar, error behavior and Python object construction.",https://pypi.org/project/pathspec/
+50,filelock,628533301,defer,io,"Network, storage or process latency may dominate. Isolate CPU work on local data first.",https://pypi.org/project/filelock/
+51,jmespath,623778879,defer,parsing,"A port needs fixtures for grammar, error behavior and Python object construction.",https://pypi.org/project/jmespath/
+52,markdown-it-py,613819926,defer,parsing,"A port needs fixtures for grammar, error behavior and Python object construction.",https://pypi.org/project/markdown-it-py/
+53,pip,607360230,defer,tools,"Measure an isolated operation separately from tooling startup, discovery and file access.",https://pypi.org/project/pip/
+54,tomlkit,603687589,defer,parsing,"A port needs fixtures for grammar, error behavior and Python object construction.",https://pypi.org/project/tomlkit/
+55,rich,588377806,defer,layout,Rendering behavior and locale or font conventions require a separate compatibility study.,https://pypi.org/project/rich/
+56,fsspec,584531966,defer,io,"Network, storage or process latency may dominate. Isolate CPU work on local data first.",https://pypi.org/project/fsspec/
+57,mdurl,578333381,defer,parsing,"A port needs fixtures for grammar, error behavior and Python object construction.",https://pypi.org/project/mdurl/
+58,annotated-doc,575954238,defer,support,"Types, compatibility helpers or bundled data offer little repeated computation by themselves.",https://pypi.org/project/annotated-doc/
+59,multidict,574869389,defer,native,Compare against existing compiled paths before proposing a standalone worker.,https://pypi.org/project/multidict/
+60,aiobotocore,564155414,defer,io,"Network, storage or process latency may dominate. Isolate CPU work on local data first.",https://pypi.org/project/aiobotocore/
+61,yarl,562947119,defer,native,Compare against existing compiled paths before proposing a standalone worker.,https://pypi.org/project/yarl/
+62,aiohttp,560918969,defer,native,Compare against existing compiled paths before proposing a standalone worker.,https://pypi.org/project/aiohttp/
+63,fastapi,556012846,defer,io,"Network, storage or process latency may dominate. Isolate CPU work on local data first.",https://pypi.org/project/fastapi/
+64,websockets,550779062,defer,io,"Network, storage or process latency may dominate. Isolate CPU work on local data first.",https://pypi.org/project/websockets/
+65,propcache,548635556,defer,native,Compare against existing compiled paths before proposing a standalone worker.,https://pypi.org/project/propcache/
+66,python-multipart,525885524,defer,parsing,"A port needs fixtures for grammar, error behavior and Python object construction.",https://pypi.org/project/python-multipart/
+67,frozenlist,522254263,defer,native,Compare against existing compiled paths before proposing a standalone worker.,https://pypi.org/project/frozenlist/
+68,sniffio,519182005,defer,runtime,"Python callbacks, object state or scheduling are integral to typical calls.",https://pypi.org/project/sniffio/
+69,pydantic-settings,514223013,defer,parsing,"A port needs fixtures for grammar, error behavior and Python object construction.",https://pypi.org/project/pydantic-settings/
+70,aiosignal,510744863,defer,runtime,"Python callbacks, object state or scheduling are integral to typical calls.",https://pypi.org/project/aiosignal/
+71,aiohappyeyeballs,507843736,defer,io,"Network, storage or process latency may dominate. Isolate CPU work on local data first.",https://pypi.org/project/aiohappyeyeballs/
+72,googleapis-common-protos,507816098,defer,support,"Types, compatibility helpers or bundled data offer little repeated computation by themselves.",https://pypi.org/project/googleapis-common-protos/
+73,tqdm,502089808,defer,runtime,"Python callbacks, object state or scheduling are integral to typical calls.",https://pypi.org/project/tqdm/
+74,pyasn1,487017553,exclude,excluded,Outside the scope of this performance survey.,https://pypi.org/project/pyasn1/
+75,pytz,478481339,defer,support,"Types, compatibility helpers or bundled data offer little repeated computation by themselves.",https://pypi.org/project/pytz/
+76,httpx2,478149676,defer,io,"Network, storage or process latency may dominate. Isolate CPU work on local data first.",https://pypi.org/project/httpx2/
+77,truststore,478129387,exclude,excluded,Outside the scope of this performance survey.,https://pypi.org/project/truststore/
+78,httpcore2,477373346,defer,io,"Network, storage or process latency may dominate. Isolate CPU work on local data first.",https://pypi.org/project/httpcore2/
+79,wrapt,470999393,defer,runtime,"Python callbacks, object state or scheduling are integral to typical calls.",https://pypi.org/project/wrapt/
+80,ruff,439391056,defer,native,Compare against existing compiled paths before proposing a standalone worker.,https://pypi.org/project/ruff/
+81,google-auth,438178965,exclude,excluded,Outside the scope of this performance survey.,https://pypi.org/project/google-auth/
+82,lxml,437957203,defer,native,Compare against existing compiled paths before proposing a standalone worker.,https://pypi.org/project/lxml/
+83,trove-classifiers,437865540,defer,support,"Types, compatibility helpers or bundled data offer little repeated computation by themselves.",https://pypi.org/project/trove-classifiers/
+84,jiter,437225292,defer,native,Compare against existing compiled paths before proposing a standalone worker.,https://pypi.org/project/jiter/
+85,sqlalchemy,429137760,defer,runtime,"Python callbacks, object state or scheduling are integral to typical calls.",https://pypi.org/project/sqlalchemy/
+86,scipy,427814466,defer,native,Compare against existing compiled paths before proposing a standalone worker.,https://pypi.org/project/scipy/
+87,tenacity,423650343,defer,runtime,"Python callbacks, object state or scheduling are integral to typical calls.",https://pypi.org/project/tenacity/
+88,hatchling,415966957,defer,tools,"Measure an isolated operation separately from tooling startup, discovery and file access.",https://pypi.org/project/hatchling/
+89,pyarrow,415344057,defer,native,Compare against existing compiled paths before proposing a standalone worker.,https://pypi.org/project/pyarrow/
+90,greenlet,412634806,defer,native,Compare against existing compiled paths before proposing a standalone worker.,https://pypi.org/project/greenlet/
+91,regex,409671632,defer,native,Compare against existing compiled paths before proposing a standalone worker.,https://pypi.org/project/regex/
+92,pyparsing,406902657,defer,parsing,"A port needs fixtures for grammar, error behavior and Python object construction.",https://pypi.org/project/pyparsing/
+93,psutil,404620242,defer,native,Compare against existing compiled paths before proposing a standalone worker.,https://pypi.org/project/psutil/
+94,pyasn1-modules,403218717,exclude,excluded,Outside the scope of this performance survey.,https://pypi.org/project/pyasn1-modules/
+95,zipp,393877414,defer,tools,"Measure an isolated operation separately from tooling startup, discovery and file access.",https://pypi.org/project/zipp/
+96,openai,388245457,defer,io,"Network, storage or process latency may dominate. Isolate CPU work on local data first.",https://pypi.org/project/openai/
+97,watchfiles,387353775,defer,native,Compare against existing compiled paths before proposing a standalone worker.,https://pypi.org/project/watchfiles/
+98,grpcio-status,386097778,defer,support,"Types, compatibility helpers or bundled data offer little repeated computation by themselves.",https://pypi.org/project/grpcio-status/
+99,importlib-metadata,382466548,defer,tools,"Measure an isolated operation separately from tooling startup, discovery and file access.",https://pypi.org/project/importlib-metadata/
+100,grpcio,379956884,defer,native,Compare against existing compiled paths before proposing a standalone worker.,https://pypi.org/project/grpcio/
+101,openpyxl,374304656,benchmark,coordinate_to_tuple,Convert batches of plain uppercase A1 cells to one-based row and column pairs. Include repeat-heavy inputs.,https://openpyxl.readthedocs.io/en/stable/_modules/openpyxl/utils/cell.html
+102,et-xmlfile,369263433,defer,parsing,"A port needs fixtures for grammar, error behavior and Python object construction.",https://pypi.org/project/et-xmlfile/
+103,wheel,365995204,defer,tools,"Measure an isolated operation separately from tooling startup, discovery and file access.",https://pypi.org/project/wheel/
+104,soupsieve,359923305,defer,parsing,"A port needs fixtures for grammar, error behavior and Python object construction.",https://pypi.org/project/soupsieve/
+105,sse-starlette,359869833,defer,io,"Network, storage or process latency may dominate. Isolate CPU work on local data first.",https://pypi.org/project/sse-starlette/
+106,opentelemetry-semantic-conventions,352589678,defer,support,"Types, compatibility helpers or bundled data offer little repeated computation by themselves.",https://pypi.org/project/opentelemetry-semantic-conventions/
+107,coverage,348426204,defer,tools,"Measure an isolated operation separately from tooling startup, discovery and file access.",https://pypi.org/project/coverage/
+108,opentelemetry-sdk,345323337,defer,runtime,"Python callbacks, object state or scheduling are integral to typical calls.",https://pypi.org/project/opentelemetry-sdk/
+109,google-api-core,343159096,defer,io,"Network, storage or process latency may dominate. Isolate CPU work on local data first.",https://pypi.org/project/google-api-core/
+110,mcp,343133208,defer,io,"Network, storage or process latency may dominate. Isolate CPU work on local data first.",https://pypi.org/project/mcp/
+111,distro,335838404,defer,support,"Types, compatibility helpers or bundled data offer little repeated computation by themselves.",https://pypi.org/project/distro/
+112,beautifulsoup4,323350250,defer,parsing,"A port needs fixtures for grammar, error behavior and Python object construction.",https://pypi.org/project/beautifulsoup4/
+113,shellingham,319860344,defer,support,"Types, compatibility helpers or bundled data offer little repeated computation by themselves.",https://pypi.org/project/shellingham/
+114,mypy-extensions,313373005,defer,support,"Types, compatibility helpers or bundled data offer little repeated computation by themselves.",https://pypi.org/project/mypy-extensions/
+115,typer,310502266,defer,runtime,"Python callbacks, object state or scheduling are integral to typical calls.",https://pypi.org/project/typer/
+116,docstring-parser,309230066,defer,parsing,"A port needs fixtures for grammar, error behavior and Python object construction.",https://pypi.org/project/docstring-parser/
+117,dnspython,305454786,defer,io,"Network, storage or process latency may dominate. Isolate CPU work on local data first.",https://pypi.org/project/dnspython/
+118,huggingface-hub,300113619,defer,io,"Network, storage or process latency may dominate. Isolate CPU work on local data first.",https://pypi.org/project/huggingface-hub/
+119,wcwidth,298042273,review,wcswidth,Measure terminal cell counts with the Unicode version pinned. Include combining marks and emoji.,https://wcwidth.readthedocs.io/en/latest/api.html
+120,defusedxml,296092837,exclude,excluded,Outside the scope of this performance survey.,https://pypi.org/project/defusedxml/
+121,editables,295369637,defer,tools,"Measure an isolated operation separately from tooling startup, discovery and file access.",https://pypi.org/project/editables/
+122,networkx,294195813,benchmark,triangles,Count triangles on simple undirected graphs with integer IDs. Check against NetworkX per-node counts.,https://networkx.org/documentation/stable/_modules/networkx/algorithms/cluster.html#triangles
+123,colorama,293063818,defer,layout,Rendering behavior and locale or font conventions require a separate compatibility study.,https://pypi.org/project/colorama/
+124,uvloop,292668995,defer,native,Compare against existing compiled paths before proposing a standalone worker.,https://pypi.org/project/uvloop/
+125,cachetools,292297968,review,LRUCache,Replay an integer key trace with fixed capacity. Per-call process overhead makes live cache access unsuitable.,https://cachetools.readthedocs.io/en/latest/
+126,opentelemetry-proto,288041098,defer,support,"Types, compatibility helpers or bundled data offer little repeated computation by themselves.",https://pypi.org/project/opentelemetry-proto/
+127,pytest-asyncio,287567215,defer,tools,"Measure an isolated operation separately from tooling startup, discovery and file access.",https://pypi.org/project/pytest-asyncio/
+128,proto-plus,284027257,defer,runtime,"Python callbacks, object state or scheduling are integral to typical calls.",https://pypi.org/project/proto-plus/
+129,httptools,282252082,defer,native,Compare against existing compiled paths before proposing a standalone worker.,https://pypi.org/project/httptools/
+130,fonttools,276851112,defer,layout,Rendering behavior and locale or font conventions require a separate compatibility study.,https://pypi.org/project/fonttools/
+131,requests-oauthlib,266299456,exclude,excluded,Outside the scope of this performance survey.,https://pypi.org/project/requests-oauthlib/
+132,oauthlib,263276049,exclude,excluded,Outside the scope of this performance survey.,https://pypi.org/project/oauthlib/
+133,opentelemetry-exporter-otlp-proto-common,262241832,defer,runtime,"Python callbacks, object state or scheduling are integral to typical calls.",https://pypi.org/project/opentelemetry-exporter-otlp-proto-common/
+134,more-itertools,257969509,benchmark,consecutive_groups,Group adjacent integers in input order. Preserve duplicates and breaks. Exclude custom ordering functions.,https://more-itertools.readthedocs.io/en/stable/_modules/more_itertools/more.html
+135,pytest-cov,257244383,defer,tools,"Measure an isolated operation separately from tooling startup, discovery and file access.",https://pypi.org/project/pytest-cov/
+136,tomli,256037660,defer,parsing,"A port needs fixtures for grammar, error behavior and Python object construction.",https://pypi.org/project/tomli/
+137,werkzeug,254319644,defer,io,"Network, storage or process latency may dominate. Isolate CPU work on local data first.",https://pypi.org/project/werkzeug/
+138,redis,252908664,defer,io,"Network, storage or process latency may dominate. Isolate CPU work on local data first.",https://pypi.org/project/redis/
+139,hf-xet,252498019,defer,native,Compare against existing compiled paths before proposing a standalone worker.,https://pypi.org/project/hf-xet/
+140,virtualenv,251777125,defer,tools,"Measure an isolated operation separately from tooling startup, discovery and file access.",https://pypi.org/project/virtualenv/
+141,sortedcontainers,250314938,review,SortedList,Replay integer inserts and rank queries. Repeated calls on mutable Python objects need an in-process design.,https://grantjenks.com/docs/sortedcontainers/sortedlist.html
+142,s3fs,248304292,defer,io,"Network, storage or process latency may dominate. Isolate CPU work on local data first.",https://pypi.org/project/s3fs/
+143,exceptiongroup,242305465,defer,support,"Types, compatibility helpers or bundled data offer little repeated computation by themselves.",https://pypi.org/project/exceptiongroup/
+144,mako,240518767,defer,parsing,"A port needs fixtures for grammar, error behavior and Python object construction.",https://pypi.org/project/mako/
+145,alembic,238325124,defer,tools,"Measure an isolated operation separately from tooling startup, discovery and file access.",https://pypi.org/project/alembic/
+146,msgpack,234833285,defer,native,Compare against existing compiled paths before proposing a standalone worker.,https://pypi.org/project/msgpack/
+147,opentelemetry-exporter-otlp-proto-http,234245259,defer,runtime,"Python callbacks, object state or scheduling are integral to typical calls.",https://pypi.org/project/opentelemetry-exporter-otlp-proto-http/
+148,psycopg2-binary,234117762,defer,native,Compare against existing compiled paths before proposing a standalone worker.,https://pypi.org/project/psycopg2-binary/
+149,cloudpickle,233520225,defer,runtime,"Python callbacks, object state or scheduling are integral to typical calls.",https://pypi.org/project/cloudpickle/
+150,distlib,233358530,defer,tools,"Measure an isolated operation separately from tooling startup, discovery and file access.",https://pypi.org/project/distlib/
+151,psycopg,230248498,defer,io,"Network, storage or process latency may dominate. Isolate CPU work on local data first.",https://pypi.org/project/psycopg/
+152,tiktoken,230045351,defer,native,Compare against existing compiled paths before proposing a standalone worker.,https://pypi.org/project/tiktoken/
+153,threadpoolctl,229482833,defer,runtime,"Python callbacks, object state or scheduling are integral to typical calls.",https://pypi.org/project/threadpoolctl/
+154,tabulate,226642063,review,column widths,Check repeated column measurements against the installed width backend. Formatting and alignment add work.,https://github.com/astanin/python-tabulate
+155,orjson,226405124,defer,native,Compare against existing compiled paths before proposing a standalone worker.,https://pypi.org/project/orjson/
+156,tokenizers,226031914,defer,native,Compare against existing compiled paths before proposing a standalone worker.,https://pypi.org/project/tokenizers/
+157,psycopg-binary,225801099,defer,native,Compare against existing compiled paths before proposing a standalone worker.,https://pypi.org/project/psycopg-binary/
+158,scikit-learn,225320105,defer,native,Compare against existing compiled paths before proposing a standalone worker.,https://pypi.org/project/scikit-learn/
+159,execnet,224790932,defer,io,"Network, storage or process latency may dominate. Isolate CPU work on local data first.",https://pypi.org/project/execnet/
+160,pytest-xdist,224112554,defer,tools,"Measure an isolated operation separately from tooling startup, discovery and file access.",https://pypi.org/project/pytest-xdist/
+161,prompt-toolkit,222445006,defer,runtime,"Python callbacks, object state or scheduling are integral to typical calls.",https://pypi.org/project/prompt-toolkit/
+162,pypdf,221012293,defer,parsing,"A port needs fixtures for grammar, error behavior and Python object construction.",https://pypi.org/project/pypdf/
+163,itsdangerous,220995926,exclude,excluded,Outside the scope of this performance survey.,https://pypi.org/project/itsdangerous/
+164,email-validator,220545461,defer,parsing,"A port needs fixtures for grammar, error behavior and Python object construction.",https://pypi.org/project/email-validator/
+165,requests-toolbelt,219693500,defer,io,"Network, storage or process latency may dominate. Isolate CPU work on local data first.",https://pypi.org/project/requests-toolbelt/
+166,anthropic,211979123,defer,io,"Network, storage or process latency may dominate. Isolate CPU work on local data first.",https://pypi.org/project/anthropic/
+167,joblib,208929635,defer,runtime,"Python callbacks, object state or scheduling are integral to typical calls.",https://pypi.org/project/joblib/
+168,httpx-sse,208295878,defer,io,"Network, storage or process latency may dominate. Isolate CPU work on local data first.",https://pypi.org/project/httpx-sse/
+169,uv,208136387,defer,native,Compare against existing compiled paths before proposing a standalone worker.,https://pypi.org/project/uv/
+170,matplotlib,205245838,defer,native,Compare against existing compiled paths before proposing a standalone worker.,https://pypi.org/project/matplotlib/
+171,mypy,203866367,defer,native,Compare against existing compiled paths before proposing a standalone worker.,https://pypi.org/project/mypy/
+172,hpack,201146811,defer,parsing,"A port needs fixtures for grammar, error behavior and Python object construction.",https://pypi.org/project/hpack/
+173,h2,201138653,defer,parsing,"A port needs fixtures for grammar, error behavior and Python object construction.",https://pypi.org/project/h2/
+174,isodate,201049159,benchmark,parse_date,Parse strict YYYY-MM-DD dates. Include leap years and measure conversion to the same output type.,https://raw.githubusercontent.com/gweis/isodate/master/src/isodate/isodates.py
+175,hyperframe,199768502,defer,parsing,"A port needs fixtures for grammar, error behavior and Python object construction.",https://pypi.org/project/hyperframe/
+176,python-discovery,196140521,defer,tools,"Measure an isolated operation separately from tooling startup, discovery and file access.",https://pypi.org/project/python-discovery/
+177,zstandard,193684489,defer,native,Compare against existing compiled paths before proposing a standalone worker.,https://pypi.org/project/zstandard/
+178,kiwisolver,193601025,defer,native,Compare against existing compiled paths before proposing a standalone worker.,https://pypi.org/project/kiwisolver/
+179,nodeenv,193339248,defer,tools,"Measure an isolated operation separately from tooling startup, discovery and file access.",https://pypi.org/project/nodeenv/
+180,tzlocal,189049471,defer,support,"Types, compatibility helpers or bundled data offer little repeated computation by themselves.",https://pypi.org/project/tzlocal/
+181,pymupdf,188113291,defer,native,Compare against existing compiled paths before proposing a standalone worker.,https://pypi.org/project/pymupdf/
+182,xlsxwriter,187066437,benchmark,xl_rowcol_to_cell,Format zero-based integer row and column pairs as relative A1 addresses in batches.,https://xlsxwriter.readthedocs.io/utility.html
+183,rsa,186401483,exclude,excluded,Outside the scope of this performance survey.,https://pypi.org/project/rsa/
+184,contourpy,185766672,defer,native,Compare against existing compiled paths before proposing a standalone worker.,https://pypi.org/project/contourpy/
+185,azure-core,185553378,defer,io,"Network, storage or process latency may dominate. Isolate CPU work on local data first.",https://pypi.org/project/azure-core/
+186,flask,185312815,defer,io,"Network, storage or process latency may dominate. Isolate CPU work on local data first.",https://pypi.org/project/flask/
+187,opentelemetry-instrumentation,183385018,defer,runtime,"Python callbacks, object state or scheduling are integral to typical calls.",https://pypi.org/project/opentelemetry-instrumentation/
+188,google-cloud-core,181115131,defer,io,"Network, storage or process latency may dominate. Isolate CPU work on local data first.",https://pypi.org/project/google-cloud-core/
+189,cycler,180364649,defer,runtime,"Python callbacks, object state or scheduling are integral to typical calls.",https://pypi.org/project/cycler/
+190,ruamel-yaml,179636282,defer,parsing,"A port needs fixtures for grammar, error behavior and Python object construction.",https://pypi.org/project/ruamel-yaml/
+191,pyopenssl,179413563,exclude,excluded,Outside the scope of this performance survey.,https://pypi.org/project/pyopenssl/
+192,blinker,179088915,defer,runtime,"Python callbacks, object state or scheduling are integral to typical calls.",https://pypi.org/project/blinker/
+193,sympy,178228076,defer,specialized,Choose a specific operation and reference backend before comparing numerical or model work.,https://pypi.org/project/sympy/
+194,websocket-client,176695438,defer,io,"Network, storage or process latency may dominate. Isolate CPU work on local data first.",https://pypi.org/project/websocket-client/
+195,msal,175082431,exclude,excluded,Outside the scope of this performance survey.,https://pypi.org/project/msal/
+196,mpmath,174469210,defer,specialized,Choose a specific operation and reference backend before comparing numerical or model work.,https://pypi.org/project/mpmath/
+197,prometheus-client,174235745,defer,runtime,"Python callbacks, object state or scheduling are integral to typical calls.",https://pypi.org/project/prometheus-client/
+198,librt,171537491,defer,runtime,"Python callbacks, object state or scheduling are integral to typical calls.",https://pypi.org/project/librt/
+199,bcrypt,170939471,exclude,excluded,Outside the scope of this performance survey.,https://pypi.org/project/bcrypt/
+200,google-crc32c,168449492,exclude,excluded,Outside the scope of this performance survey.,https://pypi.org/project/google-crc32c/
+201,pynacl,167453764,exclude,excluded,Outside the scope of this performance survey.,https://pypi.org/project/pynacl/
+202,jsonpointer,166278090,defer,parsing,"A port needs fixtures for grammar, error behavior and Python object construction.",https://pypi.org/project/jsonpointer/
+203,google-genai,165621844,defer,io,"Network, storage or process latency may dominate. Isolate CPU work on local data first.",https://pypi.org/project/google-genai/
+204,google-cloud-storage,164242357,defer,io,"Network, storage or process latency may dominate. Isolate CPU work on local data first.",https://pypi.org/project/google-cloud-storage/
+205,narwhals,163531294,defer,specialized,Choose a specific operation and reference backend before comparing numerical or model work.,https://pypi.org/project/narwhals/
+206,chardet,162162142,defer,parsing,"A port needs fixtures for grammar, error behavior and Python object construction.",https://pypi.org/project/chardet/
+207,google-cloud-bigquery,161910343,defer,io,"Network, storage or process latency may dominate. Isolate CPU work on local data first.",https://pypi.org/project/google-cloud-bigquery/
+208,jaraco-functools,161401653,defer,runtime,"Python callbacks, object state or scheduling are integral to typical calls.",https://pypi.org/project/jaraco-functools/
+209,google-resumable-media,159964680,defer,io,"Network, storage or process latency may dominate. Isolate CPU work on local data first.",https://pypi.org/project/google-resumable-media/
+210,keyring,159712254,exclude,excluded,Outside the scope of this performance survey.,https://pypi.org/project/keyring/
+211,onnxruntime,159097686,defer,native,Compare against existing compiled paths before proposing a standalone worker.,https://pypi.org/project/onnxruntime/
+212,xxhash,159059337,exclude,excluded,Outside the scope of this performance survey.,https://pypi.org/project/xxhash/
+213,flatbuffers,158679753,defer,parsing,"A port needs fixtures for grammar, error behavior and Python object construction.",https://pypi.org/project/flatbuffers/
+214,langchain-core,158033718,defer,specialized,Choose a specific operation and reference backend before comparing numerical or model work.,https://pypi.org/project/langchain-core/
+215,jaraco-classes,156361877,defer,support,"Types, compatibility helpers or bundled data offer little repeated computation by themselves.",https://pypi.org/project/jaraco-classes/
+216,langchain,155895844,defer,specialized,Choose a specific operation and reference backend before comparing numerical or model work.,https://pypi.org/project/langchain/
+217,docker,155184148,defer,io,"Network, storage or process latency may dominate. Isolate CPU work on local data first.",https://pypi.org/project/docker/
+218,authlib,154510346,exclude,excluded,Outside the scope of this performance survey.,https://pypi.org/project/authlib/
+219,jeepney,154470975,defer,io,"Network, storage or process latency may dominate. Isolate CPU work on local data first.",https://pypi.org/project/jeepney/
+220,asgiref,153704939,defer,runtime,"Python callbacks, object state or scheduling are integral to typical calls.",https://pypi.org/project/asgiref/
+221,dill,153513648,defer,runtime,"Python callbacks, object state or scheduling are integral to typical calls.",https://pypi.org/project/dill/
+222,identify,153020510,defer,tools,"Measure an isolated operation separately from tooling startup, discovery and file access.",https://pypi.org/project/identify/
+223,decorator,152887383,defer,runtime,"Python callbacks, object state or scheduling are integral to typical calls.",https://pypi.org/project/decorator/
+224,secretstorage,152022366,exclude,excluded,Outside the scope of this performance survey.,https://pypi.org/project/secretstorage/
+225,jaraco-context,151940754,defer,runtime,"Python callbacks, object state or scheduling are integral to typical calls.",https://pypi.org/project/jaraco-context/
+226,pre-commit,151825088,defer,tools,"Measure an isolated operation separately from tooling startup, discovery and file access.",https://pypi.org/project/pre-commit/
+227,sentry-sdk,151807263,defer,runtime,"Python callbacks, object state or scheduling are integral to typical calls.",https://pypi.org/project/sentry-sdk/
+228,asyncpg,149864487,defer,native,Compare against existing compiled paths before proposing a standalone worker.,https://pypi.org/project/asyncpg/
+229,grpcio-tools,149766579,defer,tools,"Measure an isolated operation separately from tooling startup, discovery and file access.",https://pypi.org/project/grpcio-tools/
+230,cfgv,149628249,defer,parsing,"A port needs fixtures for grammar, error behavior and Python object construction.",https://pypi.org/project/cfgv/
+231,mcp-types,148857144,defer,support,"Types, compatibility helpers or bundled data offer little repeated computation by themselves.",https://pypi.org/project/mcp-types/
+232,webencodings,146604070,defer,support,"Types, compatibility helpers or bundled data offer little repeated computation by themselves.",https://pypi.org/project/webencodings/
+233,deprecated,146603305,defer,support,"Types, compatibility helpers or bundled data offer little repeated computation by themselves.",https://pypi.org/project/deprecated/
+234,joserfc,146456163,exclude,excluded,Outside the scope of this performance survey.,https://pypi.org/project/joserfc/
+235,python-docx,145758460,defer,parsing,"A port needs fixtures for grammar, error behavior and Python object construction.",https://pypi.org/project/python-docx/
+236,traitlets,145444073,defer,runtime,"Python callbacks, object state or scheduling are integral to typical calls.",https://pypi.org/project/traitlets/
+237,toml,143608887,defer,parsing,"A port needs fixtures for grammar, error behavior and Python object construction.",https://pypi.org/project/toml/
+238,backoff,143544992,defer,runtime,"Python callbacks, object state or scheduling are integral to typical calls.",https://pypi.org/project/backoff/
+239,opentelemetry-util-http,142676112,defer,runtime,"Python callbacks, object state or scheduling are integral to typical calls.",https://pypi.org/project/opentelemetry-util-http/
+240,gitpython,142481778,defer,tools,"Measure an isolated operation separately from tooling startup, discovery and file access.",https://pypi.org/project/gitpython/
+241,azure-identity,141903263,exclude,excluded,Outside the scope of this performance survey.,https://pypi.org/project/azure-identity/
+242,rapidfuzz,141832528,defer,native,Compare against existing compiled paths before proposing a standalone worker.,https://pypi.org/project/rapidfuzz/
+243,ptyprocess,140447616,defer,io,"Network, storage or process latency may dominate. Isolate CPU work on local data first.",https://pypi.org/project/ptyprocess/
+244,playwright,140386176,defer,io,"Network, storage or process latency may dominate. Isolate CPU work on local data first.",https://pypi.org/project/playwright/
+245,docutils,139367128,defer,parsing,"A port needs fixtures for grammar, error behavior and Python object construction.",https://pypi.org/project/docutils/
+246,uritemplate,138900503,defer,parsing,"A port needs fixtures for grammar, error behavior and Python object construction.",https://pypi.org/project/uritemplate/
+247,asn1crypto,138828313,exclude,excluded,Outside the scope of this performance survey.,https://pypi.org/project/asn1crypto/
+248,jsonpatch,138305984,defer,parsing,"A port needs fixtures for grammar, error behavior and Python object construction.",https://pypi.org/project/jsonpatch/
+249,smmap,136262434,defer,runtime,"Python callbacks, object state or scheduling are integral to typical calls.",https://pypi.org/project/smmap/
+250,msal-extensions,135632793,exclude,excluded,Outside the scope of this performance survey.,https://pypi.org/project/msal-extensions/
+251,aiofiles,135029999,defer,io,"Network, storage or process latency may dominate. Isolate CPU work on local data first.",https://pypi.org/project/aiofiles/
+252,gitdb,134908724,defer,tools,"Measure an isolated operation separately from tooling startup, discovery and file access.",https://pypi.org/project/gitdb/
+253,pexpect,134358576,defer,io,"Network, storage or process latency may dominate. Isolate CPU work on local data first.",https://pypi.org/project/pexpect/
+254,pypdfium2,134231773,defer,native,Compare against existing compiled paths before proposing a standalone worker.,https://pypi.org/project/pypdfium2/
+255,pytest-timeout,134221060,defer,tools,"Measure an isolated operation separately from tooling startup, discovery and file access.",https://pypi.org/project/pytest-timeout/
+256,opentelemetry-exporter-otlp-common,131973557,defer,runtime,"Python callbacks, object state or scheduling are integral to typical calls.",https://pypi.org/project/opentelemetry-exporter-otlp-common/
+257,python-pptx,131384227,defer,parsing,"A port needs fixtures for grammar, error behavior and Python object construction.",https://pypi.org/project/python-pptx/
+258,google-api-python-client,129594710,defer,io,"Network, storage or process latency may dominate. Isolate CPU work on local data first.",https://pypi.org/project/google-api-python-client/
+259,structlog,129514259,defer,runtime,"Python callbacks, object state or scheduling are integral to typical calls.",https://pypi.org/project/structlog/
+260,executing,128321949,defer,runtime,"Python callbacks, object state or scheduling are integral to typical calls.",https://pypi.org/project/executing/
+261,sqlparse,126930096,review,split,"Statement splitting needs dialect-aware fixtures for quotes, comments and embedded delimiters.",https://sqlparse.readthedocs.io/en/stable/api.html
+262,httplib2,126866444,defer,io,"Network, storage or process latency may dominate. Isolate CPU work on local data first.",https://pypi.org/project/httplib2/
+263,fastjsonschema,126295350,defer,parsing,"A port needs fixtures for grammar, error behavior and Python object construction.",https://pypi.org/project/fastjsonschema/
+264,gunicorn,125018879,defer,io,"Network, storage or process latency may dominate. Isolate CPU work on local data first.",https://pypi.org/project/gunicorn/
+265,google-auth-httplib2,124455461,exclude,excluded,Outside the scope of this performance survey.,https://pypi.org/project/google-auth-httplib2/
+266,babel,124355485,defer,layout,Rendering behavior and locale or font conventions require a separate compatibility study.,https://pypi.org/project/babel/
+267,tornado,124047778,defer,io,"Network, storage or process latency may dominate. Isolate CPU work on local data first.",https://pypi.org/project/tornado/
+268,markdown,123546233,defer,parsing,"A port needs fixtures for grammar, error behavior and Python object construction.",https://pypi.org/project/markdown/
+269,griffelib,122973382,defer,tools,"Measure an isolated operation separately from tooling startup, discovery and file access.",https://pypi.org/project/griffelib/
+270,opentelemetry-exporter-otlp-proto-grpc,122457522,defer,runtime,"Python callbacks, object state or scheduling are integral to typical calls.",https://pypi.org/project/opentelemetry-exporter-otlp-proto-grpc/
+271,brotli,122228063,defer,native,Compare against existing compiled paths before proposing a standalone worker.,https://pypi.org/project/brotli/
+272,pytest-json-ctrf,122054118,defer,tools,"Measure an isolated operation separately from tooling startup, discovery and file access.",https://pypi.org/project/pytest-json-ctrf/
+273,tinycss2,121045994,defer,parsing,"A port needs fixtures for grammar, error behavior and Python object construction.",https://pypi.org/project/tinycss2/
+274,pyzmq,120713701,defer,native,Compare against existing compiled paths before proposing a standalone worker.,https://pypi.org/project/pyzmq/
+275,grpc-google-iam-v1,119640067,exclude,excluded,Outside the scope of this performance survey.,https://pypi.org/project/grpc-google-iam-v1/
+276,transformers,119171867,defer,specialized,Choose a specific operation and reference backend before comparing numerical or model work.,https://pypi.org/project/transformers/
+277,google-auth-oauthlib,117902492,exclude,excluded,Outside the scope of this performance survey.,https://pypi.org/project/google-auth-oauthlib/
+278,ipython,117710774,defer,tools,"Measure an isolated operation separately from tooling startup, discovery and file access.",https://pypi.org/project/ipython/
+279,jedi,117221897,defer,tools,"Measure an isolated operation separately from tooling startup, discovery and file access.",https://pypi.org/project/jedi/
+280,parso,116405319,defer,parsing,"A port needs fixtures for grammar, error behavior and Python object construction.",https://pypi.org/project/parso/
+281,opentelemetry-exporter-http-transport,115639582,defer,runtime,"Python callbacks, object state or scheduling are integral to typical calls.",https://pypi.org/project/opentelemetry-exporter-http-transport/
+282,xmltodict,115064134,defer,parsing,"A port needs fixtures for grammar, error behavior and Python object construction.",https://pypi.org/project/xmltodict/
+283,asttokens,114777429,defer,parsing,"A port needs fixtures for grammar, error behavior and Python object construction.",https://pypi.org/project/asttokens/
+284,async-timeout,113518703,defer,runtime,"Python callbacks, object state or scheduling are integral to typical calls.",https://pypi.org/project/async-timeout/
+285,ast-serialize,113330161,defer,parsing,"A port needs fixtures for grammar, error behavior and Python object construction.",https://pypi.org/project/ast-serialize/
+286,matplotlib-inline,110561215,defer,runtime,"Python callbacks, object state or scheduling are integral to typical calls.",https://pypi.org/project/matplotlib-inline/
+287,paramiko,110115319,exclude,excluded,Outside the scope of this performance survey.,https://pypi.org/project/paramiko/
+288,black,109985700,defer,tools,"Measure an isolated operation separately from tooling startup, discovery and file access.",https://pypi.org/project/black/
+289,watchdog,109614266,defer,io,"Network, storage or process latency may dominate. Isolate CPU work on local data first.",https://pypi.org/project/watchdog/
+290,azure-storage-blob,109565015,defer,io,"Network, storage or process latency may dominate. Isolate CPU work on local data first.",https://pypi.org/project/azure-storage-blob/
+291,pure-eval,108967815,defer,runtime,"Python callbacks, object state or scheduling are integral to typical calls.",https://pypi.org/project/pure-eval/
+292,reportlab,108285331,defer,layout,Rendering behavior and locale or font conventions require a separate compatibility study.,https://pypi.org/project/reportlab/
+293,snowflake-connector-python,107436544,defer,io,"Network, storage or process latency may dominate. Isolate CPU work on local data first.",https://pypi.org/project/snowflake-connector-python/
+294,litellm,106681449,defer,io,"Network, storage or process latency may dominate. Isolate CPU work on local data first.",https://pypi.org/project/litellm/
+295,cachecontrol,106410074,defer,io,"Network, storage or process latency may dominate. Isolate CPU work on local data first.",https://pypi.org/project/cachecontrol/
+296,stack-data,106036377,defer,runtime,"Python callbacks, object state or scheduling are integral to typical calls.",https://pypi.org/project/stack-data/
+297,beartype,106033598,defer,runtime,"Python callbacks, object state or scheduling are integral to typical calls.",https://pypi.org/project/beartype/
+298,aioitertools,105439928,defer,runtime,"Python callbacks, object state or scheduling are integral to typical calls.",https://pypi.org/project/aioitertools/
+299,pyee,104037714,defer,runtime,"Python callbacks, object state or scheduling are integral to typical calls.",https://pypi.org/project/pyee/
+300,python-json-logger,103742214,defer,runtime,"Python callbacks, object state or scheduling are integral to typical calls.",https://pypi.org/project/python-json-logger/

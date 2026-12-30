@@ -1,0 +1,16 @@
+# Reference versions used on CPython 3.12, Linux x86-64.
+pytest==9.2.0
+textdistance==4.6.3
+rouge-score==0.1.2
+frechetdist==0.6
+RapidFuzz==4.0.1
+Shapely==2.2.0
+numpy==2.6.0
+networkx==3.7
+openpyxl==3.1.5
+more-itertools==11.2.1
+isodate==0.7.2
+python-dateutil==4.0.0
+XlsxWriter==3.3.7
+rectpack==0.2.2
+rainflow==3.3.0

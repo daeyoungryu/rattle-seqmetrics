@@ -1,0 +1,26 @@
+// SPDX-License-Identifier: MIT
+#![dialect(Rattle)]
+
+// One cell of the LCS recurrence. The upper guard makes the function
+// total even on arbitrary machine words. Rows here never exceed 4096.
+#[total]
+pub fn value(diagonal: u32, up: u32, left: u32, same: bool) -> u32
+    ensures { same ≡ true → diagonal < 4294967295 → result ≡ diagonal + 1 }
+    ensures { same ≡ true → diagonal ≡ 4294967295 → result ≡ diagonal }
+    ensures { same ≡ false → up < left → result ≡ left }
+    ensures { same ≡ false → left ≤ up → result ≡ up }
+{
+    if same {
+        if diagonal < 4294967295 { diagonal + 1 } else { diagonal }
+    } else if up < left { left } else { up }
+}
+
+// Prefer up, then left, even if a diagonal match would also work.
+#[total]
+pub fn direction(current: u32, up: u32, left: u32) -> u8
+    ensures { current ≡ up → result ≡ 0 }
+    ensures { ¬ (current ≡ up) → current ≡ left → result ≡ 1 }
+    ensures { ¬ (current ≡ up) → ¬ (current ≡ left) → result ≡ 2 }
+{
+    if current == up { 0 } else if current == left { 1 } else { 2 }
+}

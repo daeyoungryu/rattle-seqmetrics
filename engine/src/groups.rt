@@ -1,0 +1,32 @@
+// SPDX-License-Identifier: MIT
+#![dialect(Rust)]
+
+mod adjacency {
+    #![dialect(Rattle)]
+
+    // Total even at u32::MAX, where there is no larger machine word.
+    #[total]
+    pub fn consecutive(prev: u32, next: u32) -> bool
+        ensures { prev ≡ 4294967295 → result ≡ false }
+        ensures { prev < 4294967295 → next ≡ prev + 1 → result ≡ true }
+        ensures { prev < 4294967295 → ¬ (next ≡ prev + 1) → result ≡ false }
+    {
+        if prev < 4294967295 { next == prev + 1 } else { false }
+    }
+}
+
+// Translating every value by 10^9 preserves consecutive differences.
+// Each emitted word is the exclusive end of a maximal run.
+pub fn run(a: &[u32], out: &mut Vec<u8>) -> bool {
+    if a.len() > 1000000 { return false; }
+    if a.is_empty() { return true; }
+    if a[0] > 2000000000 { return false; }
+    for i in 1..a.len() {
+        if a[i] > 2000000000 { return false; }
+        if !adjacency::consecutive(a[i - 1], a[i]) {
+            crate::emit(out, i as u32);
+        }
+    }
+    crate::emit(out, a.len() as u32);
+    true
+}

@@ -1,0 +1,30 @@
+// SPDX-License-Identifier: MIT
+#![dialect(Rust)]
+
+// Zero-based row and column -> relative A1 address. Column numbers
+// use bijective base 26 and rows use ordinary decimal.
+pub fn run(cells: &[u32], out: &mut Vec<u8>) -> bool {
+    if cells.len() % 2 != 0 { return false; }
+    let mut scratch = [0u8; 8];
+    for cell in cells.chunks_exact(2) {
+        if cell[0] >= 1048576 || cell[1] >= 16384 { return false; }
+        let mut col = cell[1] + 1;
+        let mut i = 0usize;
+        while col != 0 {
+            col -= 1;
+            scratch[i] = 65 + (col % 26) as u8;
+            col /= 26;
+            i += 1;
+        }
+        while i != 0 { i -= 1; out.push(scratch[i]); }
+        let mut row = cell[0] + 1;
+        while row != 0 {
+            scratch[i] = 48 + (row % 10) as u8;
+            row /= 10;
+            i += 1;
+        }
+        while i != 0 { i -= 1; out.push(scratch[i]); }
+        out.push(10);
+    }
+    true
+}
