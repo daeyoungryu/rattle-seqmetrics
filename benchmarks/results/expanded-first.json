@@ -1,0 +1,633 @@
+{
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "system": "Linux",
+  "architecture": "x86_64",
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "versions": {
+    "rectpack": "0.2.2",
+    "rainflow": "3.3.0",
+    "more-itertools": "11.2.1",
+    "openpyxl": "3.1.5",
+    "XlsxWriter": "3.3.7",
+    "isodate": "0.7.2",
+    "python-dateutil": "4.0.0",
+    "networkx": "3.7",
+    "shapely": "2.2.0",
+    "numpy": "2.6.0",
+    "geos": "3.14.1"
+  },
+  "seed": 8675309,
+  "warmups": 1,
+  "repeats": 6,
+  "timing": "Whole batch from Python inputs to materialized results, including worker startup. Data generation and validation of outputs are untimed.",
+  "order": "Rotate methods by one position after each round.",
+  "correctness": "Check every result against the first method. Use relative and absolute tolerance 1e-12 for tracks and exact equality elsewhere.",
+  "notes": {
+    "rattle_speedup_vs": "Reference median divided by Rattle median. Below 1 means Rattle was slower.",
+    "networkx-prebuilt": "Reuses an existing graph. Both networkx-from-edges and Rattle start with a Python edge list.",
+    "python-dp": "Custom pure Python discrete Frechet reference using math.dist per cell. Shapely includes LineString construction."
+  },
+  "cases": [
+    {
+      "metric": "pack_rectangles",
+      "n": 8,
+      "bin": [
+        128,
+        128
+      ],
+      "rotation": true,
+      "outputs": 8,
+      "samples_ns": {
+        "rectpack": [
+          450176,
+          236848,
+          352878,
+          260298,
+          159116,
+          215556
+        ],
+        "rattle": [
+          16732634,
+          21839280,
+          21331225,
+          9061266,
+          15509686,
+          15599515
+        ]
+      },
+      "median_ns": {
+        "rectpack": 248573.0,
+        "rattle": 16166074.5
+      },
+      "rattle_speedup_vs": {
+        "rectpack": 0.015376
+      }
+    },
+    {
+      "metric": "pack_rectangles",
+      "n": 160,
+      "bin": [
+        512,
+        512
+      ],
+      "rotation": true,
+      "outputs": 160,
+      "samples_ns": {
+        "rectpack": [
+          848195726,
+          748731170,
+          969331414,
+          1409031076,
+          582724270,
+          487155651
+        ],
+        "rattle": [
+          17116108,
+          12609878,
+          39395500,
+          5335407,
+          31690995,
+          17898510
+        ]
+      },
+      "median_ns": {
+        "rectpack": 798463448.0,
+        "rattle": 17507309.0
+      },
+      "rattle_speedup_vs": {
+        "rectpack": 45.607434
+      }
+    },
+    {
+      "metric": "extract_cycles",
+      "n": 128,
+      "noise_range": [
+        -10000,
+        10000
+      ],
+      "outputs": 50,
+      "samples_ns": {
+        "rainflow": [
+          72800,
+          66392,
+          47691,
+          100712,
+          51771,
+          70276
+        ],
+        "rattle": [
+          11412566,
+          6742860,
+          4361271,
+          8262948,
+          5653426,
+          2895917
+        ]
+      },
+      "median_ns": {
+        "rainflow": 68334.0,
+        "rattle": 6198143.0
+      },
+      "rattle_speedup_vs": {
+        "rainflow": 0.011025
+      }
+    },
+    {
+      "metric": "extract_cycles",
+      "n": 100000,
+      "noise_range": [
+        -10000,
+        10000
+      ],
+      "outputs": 33390,
+      "samples_ns": {
+        "rainflow": [
+          415355703,
+          277687168,
+          228348899,
+          363694251,
+          239953348,
+          394876557
+        ],
+        "rattle": [
+          467961859,
+          513601411,
+          196283367,
+          181023184,
+          172002324,
+          185189217
+        ]
+      },
+      "median_ns": {
+        "rainflow": 320690709.5,
+        "rattle": 190736292.0
+      },
+      "rattle_speedup_vs": {
+        "rainflow": 1.68133
+      }
+    },
+    {
+      "metric": "consecutive_groups",
+      "n": 128,
+      "run_lengths": "2 to 5, final run may be shorter",
+      "outputs": 35,
+      "samples_ns": {
+        "more-itertools": [
+          40180,
+          50660,
+          18375,
+          56550,
+          17309,
+          79189
+        ],
+        "rattle": [
+          8064465,
+          12291959,
+          12533629,
+          8730316,
+          11629748,
+          807388
+        ]
+      },
+      "median_ns": {
+        "more-itertools": 45420.0,
+        "rattle": 10180032.0
+      },
+      "rattle_speedup_vs": {
+        "more-itertools": 0.004462
+      }
+    },
+    {
+      "metric": "consecutive_groups",
+      "n": 100000,
+      "run_lengths": "2 to 5, final run may be shorter",
+      "outputs": 28664,
+      "samples_ns": {
+        "more-itertools": [
+          122387083,
+          168845687,
+          184595505,
+          172139724,
+          776946506,
+          411892142
+        ],
+        "rattle": [
+          422179477,
+          156395547,
+          903975363,
+          261904223,
+          156221076,
+          143111457
+        ]
+      },
+      "median_ns": {
+        "more-itertools": 178367614.5,
+        "rattle": 209149885.0
+      },
+      "rattle_speedup_vs": {
+        "more-itertools": 0.852822
+      }
+    },
+    {
+      "metric": "coordinates_to_tuples",
+      "n": 128,
+      "output_index_base": 1,
+      "outputs": 128,
+      "samples_ns": {
+        "openpyxl": [
+          80163,
+          95930,
+          59433,
+          73628,
+          55324,
+          77253
+        ],
+        "rattle": [
+          4796000,
+          8660218,
+          6300119,
+          6232005,
+          9922725,
+          5011410
+        ]
+      },
+      "median_ns": {
+        "openpyxl": 75440.5,
+        "rattle": 6266062.0
+      },
+      "rattle_speedup_vs": {
+        "openpyxl": 0.01204
+      }
+    },
+    {
+      "metric": "coordinates_to_tuples",
+      "n": 100000,
+      "output_index_base": 1,
+      "outputs": 100000,
+      "samples_ns": {
+        "openpyxl": [
+          571142041,
+          753929429,
+          1156724542,
+          816412248,
+          838676710,
+          424610345
+        ],
+        "rattle": [
+          167768581,
+          175523556,
+          381233015,
+          165689167,
+          178567840,
+          101868673
+        ]
+      },
+      "median_ns": {
+        "openpyxl": 785170838.5,
+        "rattle": 171646068.5
+      },
+      "rattle_speedup_vs": {
+        "openpyxl": 4.57436
+      }
+    },
+    {
+      "metric": "cells_to_addresses",
+      "n": 128,
+      "input_index_base": 0,
+      "outputs": 128,
+      "samples_ns": {
+        "xlsxwriter": [
+          103157,
+          95906,
+          80725,
+          95262,
+          83737,
+          93839
+        ],
+        "rattle": [
+          6125377,
+          1043049,
+          11034355,
+          10712615,
+          927219,
+          16508595
+        ]
+      },
+      "median_ns": {
+        "xlsxwriter": 94550.5,
+        "rattle": 8418996.0
+      },
+      "rattle_speedup_vs": {
+        "xlsxwriter": 0.011231
+      }
+    },
+    {
+      "metric": "cells_to_addresses",
+      "n": 100000,
+      "input_index_base": 0,
+      "outputs": 100000,
+      "samples_ns": {
+        "xlsxwriter": [
+          576976918,
+          392945071,
+          398958081,
+          400511901,
+          642570552,
+          883150843
+        ],
+        "rattle": [
+          412843798,
+          203821794,
+          124040345,
+          180246938,
+          803324331,
+          257609407
+        ]
+      },
+      "median_ns": {
+        "xlsxwriter": 488744409.5,
+        "rattle": 230715600.5
+      },
+      "rattle_speedup_vs": {
+        "xlsxwriter": 2.118385
+      }
+    },
+    {
+      "metric": "parse_dates",
+      "n": 128,
+      "format": "YYYY-MM-DD",
+      "outputs": 128,
+      "samples_ns": {
+        "isodate": [
+          215325,
+          839400,
+          175182,
+          180453,
+          161399,
+          160389
+        ],
+        "python-dateutil": [
+          200300,
+          3277892,
+          183722,
+          170998,
+          169565,
+          163264
+        ],
+        "date.fromisoformat": [
+          12460,
+          14431,
+          19643,
+          12158,
+          10629,
+          11895
+        ],
+        "rattle": [
+          856574,
+          14771291,
+          932502,
+          16600652,
+          16647987,
+          967023
+        ]
+      },
+      "median_ns": {
+        "isodate": 177817.5,
+        "python-dateutil": 177360.0,
+        "date.fromisoformat": 12309.0,
+        "rattle": 7869157.0
+      },
+      "rattle_speedup_vs": {
+        "isodate": 0.022597,
+        "python-dateutil": 0.022539,
+        "date.fromisoformat": 0.001564
+      }
+    },
+    {
+      "metric": "parse_dates",
+      "n": 50000,
+      "format": "YYYY-MM-DD",
+      "outputs": 50000,
+      "samples_ns": {
+        "isodate": [
+          864840281,
+          352330095,
+          610719382,
+          840905237,
+          592011600,
+          414295054
+        ],
+        "python-dateutil": [
+          566828731,
+          503963087,
+          687184962,
+          692704390,
+          470645557,
+          449400701
+        ],
+        "date.fromisoformat": [
+          20055809,
+          29516535,
+          28609572,
+          33505067,
+          63947899,
+          25706748
+        ],
+        "rattle": [
+          84643743,
+          85987370,
+          77917568,
+          168051949,
+          129711421,
+          98286874
+        ]
+      },
+      "median_ns": {
+        "isodate": 601365491.0,
+        "python-dateutil": 535395909.0,
+        "date.fromisoformat": 29063053.5,
+        "rattle": 92137122.0
+      },
+      "rattle_speedup_vs": {
+        "isodate": 6.526853,
+        "python-dateutil": 5.81086,
+        "date.fromisoformat": 0.315433
+      }
+    },
+    {
+      "metric": "triangle_counts",
+      "n": 20,
+      "nodes": 20,
+      "edges": 32,
+      "outputs": 20,
+      "samples_ns": {
+        "networkx-from-edges": [
+          125214,
+          97420,
+          100839,
+          54587,
+          103010,
+          98310
+        ],
+        "networkx-prebuilt": [
+          41010,
+          67810,
+          34400,
+          39609,
+          54903,
+          36376
+        ],
+        "rattle": [
+          2848290,
+          820432,
+          891767,
+          8751811,
+          14581932,
+          6048827
+        ]
+      },
+      "median_ns": {
+        "networkx-from-edges": 99574.5,
+        "networkx-prebuilt": 40309.5,
+        "rattle": 4448558.5
+      },
+      "rattle_speedup_vs": {
+        "networkx-from-edges": 0.022384,
+        "networkx-prebuilt": 0.009061
+      }
+    },
+    {
+      "metric": "triangle_counts",
+      "n": 1200,
+      "nodes": 1200,
+      "edges": 35000,
+      "outputs": 1200,
+      "samples_ns": {
+        "networkx-from-edges": [
+          551850330,
+          921841456,
+          594475422,
+          574978352,
+          651994191,
+          2077515458
+        ],
+        "networkx-prebuilt": [
+          370168949,
+          368077410,
+          365724120,
+          328284303,
+          577752970,
+          574283337
+        ],
+        "rattle": [
+          60414958,
+          89934671,
+          122255104,
+          68771365,
+          67436934,
+          199955852
+        ]
+      },
+      "median_ns": {
+        "networkx-from-edges": 623234806.5,
+        "networkx-prebuilt": 369123179.5,
+        "rattle": 79353018.0
+      },
+      "rattle_speedup_vs": {
+        "networkx-from-edges": 7.853952,
+        "networkx-prebuilt": 4.651659
+      }
+    },
+    {
+      "metric": "frechet_tracks_batch",
+      "n": 1,
+      "pairs": 1,
+      "points_per_pair": [
+        16,
+        12
+      ],
+      "outputs": 1,
+      "samples_ns": {
+        "shapely": [
+          190394,
+          108570,
+          127908,
+          28651,
+          120534,
+          90915
+        ],
+        "python-dp": [
+          67379,
+          68286,
+          65337,
+          3673414,
+          83903,
+          63564
+        ],
+        "rattle": [
+          3845615,
+          861092,
+          14823050,
+          5599603,
+          6389828,
+          6064586
+        ]
+      },
+      "median_ns": {
+        "shapely": 114552.0,
+        "python-dp": 67832.5,
+        "rattle": 5832094.5
+      },
+      "rattle_speedup_vs": {
+        "shapely": 0.019642,
+        "python-dp": 0.011631
+      }
+    },
+    {
+      "metric": "frechet_tracks_batch",
+      "n": 24,
+      "pairs": 24,
+      "points_per_pair": [
+        128,
+        96
+      ],
+      "outputs": 24,
+      "samples_ns": {
+        "shapely": [
+          16463839,
+          17524876,
+          18625338,
+          20545368,
+          19496004,
+          10227549
+        ],
+        "python-dp": [
+          439523304,
+          588951816,
+          386021164,
+          437469722,
+          411897384,
+          1163194383
+        ],
+        "rattle": [
+          11236085,
+          35919441,
+          27584525,
+          9766043,
+          16418770,
+          15598094
+        ]
+      },
+      "median_ns": {
+        "shapely": 18075107.0,
+        "python-dp": 438496513.0,
+        "rattle": 16008432.0
+      },
+      "rattle_speedup_vs": {
+        "shapely": 1.129099,
+        "python-dp": 27.391597
+      }
+    }
+  ]
+}
