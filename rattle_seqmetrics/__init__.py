@@ -10,6 +10,7 @@ from typing import NamedTuple
 
 from ._worker import _MAX_BYTES, _send
 from ._worker import _engine as _engine
+from .batch import great_circle_km, natural_labels, sort_releases, valid_check_digits
 from .cells import coordinates_to_tuples
 from .extra import (
     cells_to_addresses,
@@ -20,23 +21,33 @@ from .extra import (
 from .groups import consecutive_groups
 from .packing import pack_rectangles
 from .rain import extract_cycles
+from .scores import edit_distance_batch, qr_penalties_batch
+from .search import BM25Index, dependency_layers
 
 __all__ = [
+    "BM25Index",
     "Score",
     "cells_to_addresses",
     "consecutive_groups",
     "coordinates_to_tuples",
+    "dependency_layers",
+    "edit_distance_batch",
     "extract_cycles",
     "frechet_batch",
     "frechet_tracks_batch",
+    "great_circle_km",
     "lcs_length_batch",
     "lcsseq_batch",
+    "natural_labels",
     "pack_rectangles",
     "parse_dates",
+    "qr_penalties_batch",
     "rouge_l_batch",
     "score_from_length",
+    "sort_releases",
     "tokenize",
     "triangle_counts",
+    "valid_check_digits",
 ]
 
 _LIMIT = 4096

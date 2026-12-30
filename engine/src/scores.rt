@@ -1,0 +1,106 @@
+// SPDX-License-Identifier: MIT
+#![dialect(Rust)]
+
+mod costs {
+    #![dialect(Rattle)]
+
+    // Minimum of the three candidate costs, including ties.
+    #[total]
+    pub fn edit(diag: u32, deletion: u32, insertion: u32) -> u32
+        ensures { diag ≤ deletion → diag ≤ insertion → result ≡ diag }
+        ensures { deletion ≤ diag → deletion ≤ insertion → result ≡ deletion }
+        ensures { insertion ≤ diag → insertion ≤ deletion → result ≡ insertion }
+    {
+        let gap = if deletion < insertion { deletion } else { insertion };
+        if diag < gap { diag } else { gap }
+    }
+
+    #[total]
+    pub fn run_increment(length: u32) -> u32
+        ensures { length < 5 → result ≡ 0 }
+        ensures { length ≡ 5 → result ≡ 3 }
+        ensures { 5 < length → result ≡ 1 }
+    {
+        if length < 5 { 0 } else if length == 5 { 3 } else { 1 }
+    }
+}
+
+// Unit-cost Levenshtein distance. Keep only one row of prefix costs.
+fn distance(a: &[u32], b: &[u32]) -> u32 {
+    let mut row = Vec::with_capacity(b.len() + 1);
+    for j in 0..=b.len() { row.push(j as u32); }
+    for &x in a {
+        let mut corner = row[0];
+        let mut left = corner + 1;
+        row[0] = left;
+        for j in 0..b.len() {
+            let top = row[j + 1];
+            let replace = corner + if x == b[j] { 0 } else { 1 };
+            left = costs::edit(replace, top + 1, left + 1);
+            row[j + 1] = left;
+            corner = top;
+        }
+    }
+    row[b.len()]
+}
+
+// Scan one row or column. The low 11 bits remember finder-like patterns,
+// including overlapping occurrences. A long run costs 3 at length 5, then
+// 1 more per module. The two rules are independent.
+fn line(grid: &[u8], start: usize, stride: usize, n: usize) -> u32 {
+    let mut total = 0;
+    let mut run = 0;
+    let mut window = 0u32;
+    for i in 0..n {
+        let bit = grid[start + i * stride] as u32;
+        run = if (window & 1) == bit { run + 1 } else { 1 };
+        total += costs::run_increment(run);
+        window = ((window << 1) | bit) & 2047;
+        if i >= 10 && (window == 0b10111010000 || window == 0b00001011101) {
+            total += 40;
+        }
+    }
+    total
+}
+
+fn penalty(grid: &[u8], n: usize) -> u32 {
+    let mut total = 0;
+    let mut dark = 0usize;
+    for row in 0..n {
+        total += line(grid, row * n, 1, n) + line(grid, row, n, n);
+        for col in 0..n {
+            let i = row * n + col;
+            dark += grid[i] as usize;
+            if row > 0 && col > 0 && grid[i] == grid[i - 1]
+                && grid[i] == grid[i - n] && grid[i] == grid[i - n - 1] {
+                total += 3;
+            }
+        }
+    }
+    // Ten points for each complete five percentage points away from 50%.
+    let cells = n * n;
+    let difference = (2 * dark).max(cells) - (2 * dark).min(cells);
+    total + 10 * ((10 * difference) / cells) as u32
+}
+
+pub fn run(op: u32, a: &[u32], b: &[u32], out: &mut Vec<u8>) -> bool {
+    if op == 11 {
+        if a.len() > 4096 || b.len() > 4096 { return false; }
+        for &c in a { if c > 0x10ffff { return false; } }
+        for &c in b { if c > 0x10ffff { return false; } }
+        let d = if a.len() >= b.len() { distance(a, b) } else { distance(b, a) };
+        super::emit(out, d);
+        return true;
+    }
+    if op != 12 || a.len() != 1 || a[0] == 0 || a[0] > 177 { return false; }
+    let n = a[0] as usize;
+    if b.len() != (n * n + 3) / 4 { return false; }
+    let mut grid = Vec::with_capacity(b.len() * 4);
+    for &word in b {
+        if word & 0xfefefefe != 0 { return false; }
+        grid.extend_from_slice(&word.to_le_bytes());
+    }
+    for i in n * n..grid.len() { if grid[i] != 0 { return false; } }
+    super::emit(out, penalty(&grid, n));
+    true
+}

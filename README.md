@@ -2,9 +2,44 @@
 
 A Python interface to a local, compiled [Rattle](https://github.com/anthropics/rattle) worker for batch calculations. The runtime uses only the standard library and one worker process per nonempty call. The worker targets **Linux x86-64 with AVX2**. This is an experimental project for trusted local data.
 
-Start with the [timings](BENCHMARKS.md), [proof scope](PROOFS.md) and [300-package screen](survey/README.md). The screen selected five tasks. We also compared the date task with python-dateutil, an additional candidate from the review list. Project downloads refer to the upstream packages, and do not measure adoption of this project.
+[Python, Rust and Rattle timings](benchmarks/THREE-WAY.md) · [1,500-project screen](survey/extended.md) · [Proof scope](PROOFS.md) · [Previous timings](BENCHMARKS.md)
 
-## Where it helped
+## Version 0.3.0
+
+The comparison covers 20 operations at small and large sizes, plus seven intermediate cases. Each implementation receives the same data. The Python references include libraries with native dependencies. Rust and Rattle use the same Python wrappers and start a fresh executable on each nonempty call. This measures what a Python caller waits for. Algorithm choice, linking, input conversion and process startup all affect the results.
+
+### Findings for the bundled run
+
+On the large batches, Rust and Rattle each met the 2× and 10 ms thresholds against the selected Python reference in 18 of 20 tasks. The two exceptions were cycle counting and consecutive grouping. On the smallest calls Python won all 20 comparisons. Rattle had a lower pooled median than Rust on 19 large cases. Neither worker cleared both practical thresholds against the other on any large case.
+
+One detail matters when reading the table. For address-to-tuple conversion the Rust block ratios were 2.64× and 2.41× while the ratio of the pooled medians was 1.92×. The median of pooled observations can differ from the medians within blocks. The pass column uses the two blocks.
+
+A faster Python option can change the decision. The RapidFuzz comparisons for edit distance, ROUGE-L and LCS length and the built-in ISO date parser beat both workers on the tested large batches. The first two Fréchet implementations have very different Python baselines. Check [other controls](benchmarks/THREE-WAY.md#other-controls-on-the-main-batches) when choosing a backend.
+
+### Eight new batch operations
+
+| Python API | Reference | Supported scope |
+| --- | --- | --- |
+| `edit_distance_batch(pairs)` | NLTK edit_distance | Unit costs, no transpositions. At most 4,096 code points per string and 134,217,728 DP cells per batch. |
+| `qr_penalties_batch(matrices)` | qrcode.util.lost_point | Precomputed square boolean or 0/1 matrices up to 177 modules per side. Returns a penalty for each. |
+| `dependency_layers(dependencies)` | toposort | Dictionary of prerequisite sets with IDs 0 through N−1. Self-edges ignored, cycles raise ValueError. Up to 100,000 jobs and one million edges. |
+| `BM25Index(docs).scores(queries)` | rank-bm25 BM25Okapi | Tokenized documents and queries. Default weights, at most 100,000 documents, 1 million tokens and 1 million output scores. Both indexes are prepared outside timing. |
+| `natural_labels(labels)` | natsort | Stable, case-sensitive sorting of 1–8 ASCII letters followed by 1–9 decimal digits. |
+| `sort_releases(versions)` | semver | Stable order of release triples X.Y.Z, with 1–9 digits per component and no leading zeroes except 0 itself. |
+| `great_circle_km(pairs)` | geopy.great_circle | Pairs of (latitude, longitude) in degrees in the ranges ±90 and ±180. Spherical distance with radius 6371.009 km. |
+| `valid_check_digits(strings)` | python-stdnum Luhn | One boolean per string of 1–128 ASCII digits. Benchmark data is synthetic. |
+
+The last four operations accept at most 500,000 items. All calls must fit a 16 MiB request. The [survey generator](survey/expand.py) reproduces the list of projects and screening reasons. The project implements selected operations only.
+
+```python
+from rattle_seqmetrics import dependency_layers, edit_distance_batch, natural_labels
+
+assert dependency_layers({0: set(), 1: {0}, 2: {0}}) == [{0}, {1, 2}]
+assert edit_distance_batch([("kitten", "sitting"), ("서울", "서울시")]) == [3, 1]
+assert natural_labels(["file12", "file2", "file01"]) == ["file01", "file2", "file12"]
+```
+
+## Version 0.2 measurements
 
 In two local runs the worker packed 160 rectangles **46–79×** faster than rectpack and counted triangles from 35,000 edges **7.9–9.1×** faster than NetworkX including graph construction. The Python references won for small calls. The 100,000-item consecutive grouping test also favored more-itertools. For strict calendar dates the built-in `date.fromisoformat` was fastest. See [all measurements](BENCHMARKS.md) for workloads, other libraries and individual timings.
 
@@ -37,7 +72,7 @@ The floating-point path function uses squared distances in binary64, which can u
 Use Python 3.10 or later on the supported Linux architecture. The tests used Python 3.12.16. Run from outside the source checkout so Python imports the installed package.
 
 ```bash
-python -m pip install ./rattle_seqmetrics-0.2.0-py3-none-linux_x86_64.whl
+python -m pip install ./rattle_seqmetrics-0.3.0-py3-none-linux_x86_64.whl
 ```
 
 ```python
@@ -98,6 +133,20 @@ python -m benchmarks.check_tracks
 
 `make engine` places the executable and required notices under `rattle_seqmetrics/`. The wheel bundles these files. The Git source tree excludes generated binaries. If you choose a separate executable, set `RATTLE_SEQMETRICS_BIN` to an absolute path you trust.
 
+## Reproduce the three-way comparison
+
+Run after `make engine` and dependency installation above. The measured Rust build used rustc 1.90.0 at optimization level 3 with AVX2 enabled. [The generator](scripts/rust_control.py) writes copies to `build/rust-control`, removing only dialect markers, totality attributes and single-line postconditions. Rust uses the system dynamic loader and Rattle is a static PIE. These startup differences matter for short jobs.
+
+```bash
+python scripts/rust_control.py
+RATTLE_SEQMETRICS_BIN="$PWD/build/rust-control/worker" python -m pytest -q tests
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m benchmarks.compare > my-run.json
+python -m benchmarks.compare --markdown my-run.json > my-run.md
+python survey/expand.py --output my-screen.csv
+```
+
+The benchmark checks every output against the primary Python reference. Integer and structured outputs must match exactly. Distances and BM25 scores use a relative tolerance of 1e-12 and an absolute tolerance of 1e-12, relaxed to 1e-9 km for spherical distances. After one warm-up, each six-call block uses all permutations of the three backends and the second block reverses their order. Extra controls run after the three primary methods. The large input is the primary decision case. For a practical pass, both blocks must show at least 2× speedup and 10 ms saved per call on their respective medians. Repeated timing on shared hardware cannot establish a universal language ranking.
+
 ## Limits and performance
 
 - One process per nonempty batch. Text scoring uses four bytes per code point or token. Integer path coordinates use four bytes and floating-point ones use eight. Each record adds a 12-byte header. Requests are capped at 16 MiB with a 120-second subprocess timeout. Split long jobs into smaller batches.
@@ -105,12 +154,14 @@ python -m benchmarks.check_tracks
 - In `frechet_batch`, each curve must have 2–4096 points. Both curves must have the same point count. Use Python integer pairs in [−20000, 20000]. Floating coordinates and higher dimensions are unsupported. A common translation and squared distances allow exact integer comparisons, followed by a single Python square root.
 - For LCS and Fréchet, time is quadratic for equal-length inputs. The score and distance functions use linear working space for a pair. Subsequence reconstruction adds one byte per input cell for traceback. The process also buffers the request and response.
 - For small one-off requests process startup dominates. On batches, compare the results with existing native options such as RapidFuzz and Shapely before choosing. [Benchmark samples and method](BENCHMARKS.md) cover both regimes.
-- Research preview for local experiments with trusted data. The checked build includes 25 postconditions on seven local functions. Python and end-to-end behavior are tested separately.
+- Research preview for local experiments with trusted data. The checked build includes 37 postconditions on 11 local functions. Python and end-to-end behavior are tested separately.
 
 ## Prior work and attribution
 
 The code implements standard dynamic programming recurrences independently. Upstream packages serve as test references and are separate installations. This repository has no affiliation with their authors or Anthropic.
 
 A public GitHub search on 2026-12-30 combined `"anthropics/rattle"` with phrases including `"textdistance"`, `"LCSSeq"`, `"rouge-score"`, `"rougeL"`, `"frechetdist"` `"Fréchet"`, `"networkx"`, `"rectpack"`, `"rainflow"`, `"openpyxl"`, `"more-itertools"`, `"isodate"` and `"xlsxwriter"` in repository names, descriptions and READMEs. No exact package ports surfaced in that search. There is related work, including [Rattle LeetCode's byte LCS](https://github.com/PeaBrane/rattle-leetcode/blob/main/src/lcs.rt) and [similar-rattle](https://github.com/jiayaoqijia/similar-rattle). Unindexed and private sources are outside that search.
+
+Related Rattle projects include [qrcode-rattle](https://github.com/jiayaoqijia/qrcode-rattle), [semver-rattle](https://github.com/jiayaoqijia/semver-rattle) and [rattle-toposort](https://github.com/telotonet/rattle-toposort). This project targets the Python batch APIs above, including precomputed matrix penalties and dependency layers. Searches of public project names, descriptions and READMEs cannot establish novelty.
 
 Original project code is under the [MIT license](LICENSE). Compiled packages include the Rattle standard library and separate notices. See [the upstream research preview](https://github.com/anthropics/rattle/tree/3237c1496bb7566637d2bacf51c67d8c984d4e56).
