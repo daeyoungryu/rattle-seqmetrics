@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "rattle-seqmetrics"
-version = "0.2.0"
+version = "0.3.0"
 description = "Batch sequence, trajectory, packing, spreadsheet and graph operations with a Rattle worker"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -27,6 +27,14 @@ test = [
   "XlsxWriter==3.3.7",
   "rectpack==0.2.2",
   "rainflow==3.3.0",
+  "nltk==3.10.4",
+  "qrcode==8.3.1",
+  "toposort==1.10",
+  "rank-bm25==0.2.2",
+  "natsort==8.4.0",
+  "semver==3.2.2",
+  "geopy==2.5.0",
+  "python-stdnum==2.2",
 ]
 
 [tool.setuptools]
