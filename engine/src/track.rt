@@ -1,0 +1,48 @@
+// SPDX-License-Identifier: MIT
+#![dialect(Rust)]
+
+// Two 32-bit words per binary64 coordinate. Normal video coordinates,
+// including signed subpixel offsets, need no scaling or rounding.
+fn coordinates(data: &[u32]) -> Vec<f64> {
+    let mut result = Vec::with_capacity(data.len() / 2);
+    for pair in data.chunks_exact(2) {
+        let bits = pair[0] as u64 | ((pair[1] as u64) << 32);
+        let x = f64::from_bits(bits);
+        if !x.is_finite() || x.abs() > 1000000000.0 { return Vec::new(); }
+        result.push(x);
+    }
+    result
+}
+
+fn squared(a: &[f64], b: &[f64]) -> f64 {
+    let width = b.len() / 2;
+    let mut row = vec![1.0e30f64; width + 1];
+    row[0] = 0.0;
+    for i in 0..a.len()/2 {
+        let mut diagonal = row[0];
+        row[0] = 1.0e30;
+        for j in 0..width {
+            let x = a[2*i] - b[2*j];
+            let y = a[2*i+1] - b[2*j+1];
+            let cost = x*x + y*y;
+            let up = row[j+1];
+            let best = if up < diagonal { up } else { diagonal };
+            let prior = if row[j] < best { row[j] } else { best };
+            row[j+1] = if prior < cost { cost } else { prior };
+            diagonal = up;
+        }
+    }
+    row[width]
+}
+
+pub fn run(x: &[u32], y: &[u32], out: &mut Vec<u8>) -> bool {
+    if x.len() < 8 || y.len() < 8 || x.len() % 4 != 0 || y.len() % 4 != 0 {
+        return false;
+    }
+    let a = coordinates(x);
+    let b = coordinates(y);
+    if a.is_empty() || b.is_empty() { return false; }
+    let dist = if a.len() >= b.len() { squared(&a, &b) } else { squared(&b, &a) };
+    out.extend_from_slice(&dist.to_bits().to_le_bytes());
+    true
+}
