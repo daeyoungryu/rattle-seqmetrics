@@ -1,0 +1,25 @@
+// SPDX-License-Identifier: MIT
+#![dialect(Rattle)]
+
+// A strict peak or trough in the sequence of distinct runs. Comparing
+// the levels directly avoids multiplying signed differences.
+#[total]
+pub fn turn(before: u32, middle: u32, after: u32) -> bool
+    ensures { before < middle → after < middle → result ≡ true }
+    ensures { middle < before → middle < after → result ≡ true }
+    ensures { before ≤ middle → middle ≤ after → result ≡ false }
+    ensures { after ≤ middle → middle ≤ before → result ≡ false }
+{
+    if before < middle { after < middle }
+    else if middle < before { middle < after }
+    else { false }
+}
+
+// A tie closes the older excursion.
+#[total]
+pub fn closes(older: u32, newer: u32) -> bool
+    ensures { older ≤ newer → result ≡ true }
+    ensures { newer < older → result ≡ false }
+{
+    older <= newer
+}
