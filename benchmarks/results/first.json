@@ -1,0 +1,426 @@
+{
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "system": "Linux",
+  "architecture": "x86_64",
+  "python": "3.12.16",
+  "versions": {
+    "rouge-score": "0.1.2",
+    "textdistance": "4.6.3",
+    "frechetdist": "0.6",
+    "numpy": "2.6.0",
+    "rapidfuzz": "4.0.1",
+    "shapely": "2.2.0",
+    "geos": "3.14.1"
+  },
+  "seed": 8675309,
+  "warmups": 1,
+  "repeats": 6,
+  "timing": "Whole batch, including conversions from Python inputs to Python outputs",
+  "n_units": {
+    "rougeL": "tokens",
+    "lcsseq": "code points",
+    "frechet": "points"
+  },
+  "cases": [
+    {
+      "metric": "rougeL",
+      "n": 16,
+      "pairs": 1,
+      "samples_ns": {
+        "rouge-score": [
+          77952,
+          71651,
+          113406,
+          55515,
+          193454,
+          67797
+        ],
+        "rapidfuzz": [
+          19927,
+          18784,
+          15927,
+          7351,
+          16112,
+          13590
+        ],
+        "rattle": [
+          2203165,
+          2064477,
+          2391749,
+          918746,
+          681323,
+          2511741
+        ]
+      },
+      "median_ns": {
+        "rouge-score": 74801.5,
+        "rapidfuzz": 16019.5,
+        "rattle": 2133821.0
+      },
+      "rattle_speedup_vs": {
+        "rouge-score": 0.0351,
+        "rapidfuzz": 0.0075
+      }
+    },
+    {
+      "metric": "rougeL",
+      "n": 128,
+      "pairs": 1,
+      "samples_ns": {
+        "rouge-score": [
+          2128670,
+          2335657,
+          4643813,
+          2443898,
+          2270798,
+          3230587
+        ],
+        "rapidfuzz": [
+          7311557,
+          61168,
+          68816,
+          51639,
+          54945,
+          58197
+        ],
+        "rattle": [
+          2437737,
+          696357,
+          8767928,
+          2509063,
+          3937116,
+          2081011
+        ]
+      },
+      "median_ns": {
+        "rouge-score": 2389777.5,
+        "rapidfuzz": 59682.5,
+        "rattle": 2473400.0
+      },
+      "rattle_speedup_vs": {
+        "rouge-score": 0.9662,
+        "rapidfuzz": 0.0241
+      }
+    },
+    {
+      "metric": "rougeL",
+      "n": 128,
+      "pairs": 24,
+      "samples_ns": {
+        "rouge-score": [
+          115121358,
+          113782130,
+          111791943,
+          113429035,
+          119562892,
+          125957662
+        ],
+        "rapidfuzz": [
+          2974599,
+          968338,
+          1039587,
+          3095207,
+          1041729,
+          3924013
+        ],
+        "rattle": [
+          6824521,
+          13535537,
+          11785210,
+          12093178,
+          8188415,
+          8689727
+        ]
+      },
+      "median_ns": {
+        "rouge-score": 114451744.0,
+        "rapidfuzz": 2008164.0,
+        "rattle": 10237468.5
+      },
+      "rattle_speedup_vs": {
+        "rouge-score": 11.1797,
+        "rapidfuzz": 0.1962
+      }
+    },
+    {
+      "metric": "rougeL",
+      "n": 256,
+      "pairs": 8,
+      "samples_ns": {
+        "rouge-score": [
+          425872613,
+          327598331,
+          197439591,
+          146392810,
+          154497833,
+          148575420
+        ],
+        "rapidfuzz": [
+          38172991,
+          5268832,
+          1914557,
+          876295,
+          1591918,
+          4265545
+        ],
+        "rattle": [
+          49378276,
+          20502109,
+          39430428,
+          30328521,
+          13197991,
+          6447164
+        ]
+      },
+      "median_ns": {
+        "rouge-score": 175968712.0,
+        "rapidfuzz": 3090051.0,
+        "rattle": 25415315.0
+      },
+      "rattle_speedup_vs": {
+        "rouge-score": 6.9237,
+        "rapidfuzz": 0.1216
+      }
+    },
+    {
+      "metric": "lcsseq",
+      "n": 16,
+      "pairs": 1,
+      "samples_ns": {
+        "textdistance": [
+          671705,
+          292583,
+          178360,
+          217375,
+          900493,
+          164210
+        ],
+        "rattle": [
+          1845393,
+          3432879,
+          4114427,
+          1478955,
+          6822500,
+          1165022
+        ]
+      },
+      "median_ns": {
+        "textdistance": 254979.0,
+        "rattle": 2639136.0
+      },
+      "rattle_speedup_vs": {
+        "textdistance": 0.0966
+      }
+    },
+    {
+      "metric": "lcsseq",
+      "n": 128,
+      "pairs": 1,
+      "samples_ns": {
+        "textdistance": [
+          24792893,
+          40702138,
+          20078688,
+          16648049,
+          21552479,
+          18539404
+        ],
+        "rattle": [
+          1219920,
+          1367661,
+          985306,
+          1225654,
+          7957775,
+          2170542
+        ]
+      },
+      "median_ns": {
+        "textdistance": 20815583.5,
+        "rattle": 1296657.5
+      },
+      "rattle_speedup_vs": {
+        "textdistance": 16.0533
+      }
+    },
+    {
+      "metric": "lcsseq",
+      "n": 128,
+      "pairs": 24,
+      "samples_ns": {
+        "textdistance": [
+          1191785613,
+          545412385,
+          515349959,
+          518897542,
+          955822263,
+          534008665
+        ],
+        "rattle": [
+          39287998,
+          5320467,
+          7892655,
+          2560190,
+          30572017,
+          7379485
+        ]
+      },
+      "median_ns": {
+        "textdistance": 539710525.0,
+        "rattle": 7636070.0
+      },
+      "rattle_speedup_vs": {
+        "textdistance": 70.6791
+      }
+    },
+    {
+      "metric": "lcsseq",
+      "n": 256,
+      "pairs": 8,
+      "samples_ns": {
+        "textdistance": [
+          973422392,
+          756644720,
+          691378469,
+          1644449509,
+          964560024,
+          798536077
+        ],
+        "rattle": [
+          40890697,
+          12562214,
+          42920499,
+          9600541,
+          17876648,
+          2844938
+        ]
+      },
+      "median_ns": {
+        "textdistance": 881548050.5,
+        "rattle": 15219431.0
+      },
+      "rattle_speedup_vs": {
+        "textdistance": 57.9225
+      }
+    },
+    {
+      "metric": "frechet",
+      "n": 16,
+      "pairs": 1,
+      "samples_ns": {
+        "frechetdist": [
+          2052280,
+          1480822,
+          4914857,
+          2921160,
+          22680402,
+          1324830
+        ],
+        "shapely": [
+          743845,
+          421582,
+          6477860,
+          425951,
+          35103471,
+          12011706
+        ],
+        "rattle": [
+          11150294,
+          11199456,
+          2902237,
+          87894665,
+          77601220,
+          21985649
+        ]
+      },
+      "median_ns": {
+        "frechetdist": 2486720.0,
+        "shapely": 3610852.5,
+        "rattle": 16592552.5
+      },
+      "rattle_speedup_vs": {
+        "frechetdist": 0.1499,
+        "shapely": 0.2176
+      }
+    },
+    {
+      "metric": "frechet",
+      "n": 128,
+      "pairs": 1,
+      "samples_ns": {
+        "frechetdist": [
+          154655154,
+          110106999,
+          111591709,
+          116873860,
+          129707826,
+          113110785
+        ],
+        "shapely": [
+          585926,
+          380215,
+          415405,
+          400031,
+          352905,
+          528626
+        ],
+        "rattle": [
+          6189093,
+          1255147,
+          6451612,
+          3553215,
+          2798616,
+          4563434
+        ]
+      },
+      "median_ns": {
+        "frechetdist": 114992322.5,
+        "shapely": 407718.0,
+        "rattle": 4058324.5
+      },
+      "rattle_speedup_vs": {
+        "frechetdist": 28.3349,
+        "shapely": 0.1005
+      }
+    },
+    {
+      "metric": "frechet",
+      "n": 128,
+      "pairs": 24,
+      "samples_ns": {
+        "frechetdist": [
+          3251780279,
+          2994488209,
+          3229847315,
+          3024057747,
+          3013190763,
+          3208006144
+        ],
+        "shapely": [
+          40447220,
+          11777450,
+          31566887,
+          15556031,
+          10599316,
+          28029734
+        ],
+        "rattle": [
+          28119517,
+          10312158,
+          10905171,
+          22114451,
+          12699674,
+          28797134
+        ]
+      },
+      "median_ns": {
+        "frechetdist": 3116031945.5,
+        "shapely": 21792882.5,
+        "rattle": 17407062.5
+      },
+      "rattle_speedup_vs": {
+        "frechetdist": 179.0096,
+        "shapely": 1.252
+      }
+    }
+  ]
+}
