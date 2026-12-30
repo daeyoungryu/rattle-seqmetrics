@@ -1,0 +1,130 @@
+// SPDX-License-Identifier: MIT
+#![dialect(Rust)]
+
+mod digits {
+    #![dialect(Rattle)]
+
+    // Contribution from a doubled decimal digit. Zero outside the domain.
+    #[total]
+    pub fn doubled(x: u32) -> u32
+        ensures { x < 5 → result ≡ x + x }
+        ensures { 5 ≤ x → x < 10 → result ≡ x + x - 9 }
+        ensures { 10 ≤ x → result ≡ 0 }
+    {
+        if x < 5 { x + x }
+        else if x < 10 { x + x - 9 }
+        else { 0 }
+    }
+}
+
+// For prefixed labels: encode the 1-8 byte prefix in big-endian order
+// and use the decimal suffix as a separate component, ignoring zeroes.
+fn order(data: &[u32], release: bool, count: usize, out: &mut Vec<u8>) -> bool {
+    let mut rows = Vec::with_capacity(count);
+    let mut pad = 0usize;
+    let mut prefix = 0u64;
+    let mut letters = 0usize;
+    let mut parts = [0u32; 3];
+    let mut part = 0usize;
+    let mut len = 0usize;
+    for &word in data {
+        for c in word.to_le_bytes() {
+            if c == 0 {
+                pad += 1;
+                if pad > 3 { return false; }
+            } else if pad != 0 {
+                return false;
+            } else if c == 10 {
+                if len == 0 || rows.len() >= count { return false; }
+                if release {
+                    if part != 2 { return false; }
+                    prefix = parts[0] as u64;
+                } else if letters == 0 { return false; }
+                rows.push((prefix, parts[1], parts[part], rows.len() as u32));
+                letters = 0;
+                part = 0;
+                parts = [0; 3];
+                prefix = 0;
+                len = 0;
+            } else if c >= 48 && c <= 57 {
+                if len >= 9 || (release && len > 0 && parts[part] == 0) { return false; }
+                parts[part] = parts[part] * 10 + (c - 48) as u32;
+                len += 1;
+            } else if release && c == 46 && len > 0 && part < 2 {
+                part += 1;
+                len = 0;
+            } else if !release && len == 0 && letters < 8 &&
+                      ((c >= 65 && c <= 90) || (c >= 97 && c <= 122)) {
+                letters += 1;
+                prefix |= (c as u64) << (64 - letters * 8);
+            } else { return false; }
+        }
+    }
+    if rows.len() != count || part != 0 || letters != 0 || len != 0 { return false; }
+    // Original index is the final key, so equivalent labels stay in order.
+    rows.sort_unstable();
+    for row in rows { crate::emit(out, row.3); }
+    true
+}
+
+fn luhn(data: &[u32], count: usize, out: &mut Vec<u8>) -> bool {
+    let mut pad = 0;
+    let mut num = 0;
+    let mut size = 0;
+    let mut plain = 0u32;
+    let mut doubled = 0u32;
+    for &word in data {
+        for c in word.to_le_bytes() {
+            if c == 0 {
+                pad += 1;
+                if pad > 3 { return false; }
+            } else if pad > 0 { return false; }
+            else if c == 10 {
+                if size == 0 { return false; }
+                out.push(if plain % 10 == 0 { 1 } else { 0 });
+                plain = 0;
+                doubled = 0;
+                size = 0;
+                num += 1;
+            } else if c >= 48 && c <= 57 && size < 128 {
+                let digit = (c - 48) as u32;
+                let prev = plain;
+                plain = doubled + digit;
+                doubled = prev + digits::doubled(digit);
+                size += 1;
+            } else { return false; }
+        }
+    }
+    size == 0 && num == count
+}
+
+fn circle(data: &[u32], count: usize, out: &mut Vec<u8>) -> bool {
+    if data.len() != 8 * count { return false; }
+    for pair in data.chunks_exact(8) {
+        let mut p = [0.0f64; 4];
+        for i in 0..4 {
+            let x = f64::from_bits(pair[2*i] as u64 | ((pair[2*i+1] as u64) << 32));
+            let bound = if i % 2 == 0 { 90.0 } else { 180.0 };
+            if !x.is_finite() || x.abs() > bound { return false; }
+            p[i] = x * (3.141592653589793 / 180.0);
+        }
+        let lon = p[3] - p[1];
+        let x = p[2].cos() * lon.sin();
+        let y = p[0].cos() * p[2].sin() - p[0].sin() * p[2].cos() * lon.cos();
+        let z = p[0].sin() * p[2].sin() + p[0].cos() * p[2].cos() * lon.cos();
+        let km = (x*x + y*y).sqrt().atan2(z) * 6371.009;
+        out.extend_from_slice(&km.to_bits().to_le_bytes());
+    }
+    true
+}
+
+pub fn run(op: u32, meta: &[u32], data: &[u32], out: &mut Vec<u8>) -> bool {
+    if meta.len() != 1 || meta[0] > 500000 || meta[0] as usize > data.len() * 2 {
+        return false;
+    }
+    let n = meta[0] as usize;
+    if op == 15 || op == 16 { order(data, op == 16, n, out) }
+    else if op == 17 { circle(data, n, out) }
+    else if op == 18 { luhn(data, n, out) }
+    else { false }
+}
