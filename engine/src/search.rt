@@ -1,0 +1,114 @@
+// SPDX-License-Identifier: MIT
+#![dialect(Rust)]
+
+mod next_layer {
+    #![dialect(Rattle)]
+
+    // The depth of a job is one greater than its deepest prerequisite.
+    // Saturation makes the step total even outside the supported graph size.
+    #[total]
+    pub fn advance(current: u32, parent: u32) -> u32
+        ensures { parent ≡ 4294967295 → result ≡ 4294967295 }
+        ensures { parent < current → result ≡ current }
+        ensures { parent < 4294967295 → ¬ (parent < current) → result ≡ parent + 1 }
+    {
+        if parent < current { current }
+        else if parent < 4294967295 { parent + 1 }
+        else { 4294967295 }
+    }
+}
+
+// One row per job: count followed by the identifiers of its prerequisites.
+// Use reverse edges to visit each dependency once after initialization.
+fn layers(meta: &[u32], rows: &[u32], out: &mut Vec<u8>) -> bool {
+    if meta.len() != 1 || meta[0] > 100000 { return false; }
+    let n = meta[0] as usize;
+    if rows.len() < n || rows.len() > n + 1000000 { return false; }
+    let mut children: Vec<Vec<usize>> = Vec::with_capacity(n);
+    for _ in 0..n { children.push(Vec::new()); }
+    let mut remaining = vec![0usize; n];
+    let mut depth = vec![0u32; n];
+    let mut ready = Vec::new();
+    let mut at = 0usize;
+    for job in 0..n {
+        if at == rows.len() { return false; }
+        let count = rows[at] as usize;
+        at += 1;
+        if count > rows.len() - at { return false; }
+        for &id in &rows[at..at+count] {
+            let parent = id as usize;
+            if parent >= n { return false; }
+            if parent != job {
+                children[parent].push(job);
+                remaining[job] += 1;
+            }
+        }
+        at += count;
+        if remaining[job] == 0 { ready.push(job); }
+    }
+    if at != rows.len() { return false; }
+    let mut index = 0usize;
+    while index < ready.len() {
+        let parent = ready[index];
+        index += 1;
+        for &job in &children[parent] {
+            depth[job] = next_layer::advance(depth[job], depth[parent]);
+            remaining[job] -= 1;
+            if remaining[job] == 0 { ready.push(job); }
+        }
+    }
+    if index != n { return false; } // Unresolved cycle.
+    for d in depth { crate::emit(out, d); }
+    true
+}
+
+// BM25Okapi with k1=1.5 and b=0.75. The Python index supplies the document
+// lengths and just the postings of the terms in each query, in query order.
+fn scores(meta: &[u32], rows: &[u32], out: &mut Vec<u8>) -> bool {
+    if meta.len() < 2 || meta.len() > 100001 { return false; }
+    let queries = meta[0] as usize;
+    let lengths = &meta[1..];
+    let n = lengths.len();
+    if queries == 0 || queries > 4096 || queries * n > 1000000 { return false; }
+    if out.len() + queries*n*8 > 16777216 { return false; }
+    let mut total = 0usize;
+    for &length in lengths { total += length as usize; }
+    if total == 0 || total > 1000000 { return false; }
+    let mean = total as f64 / n as f64;
+    let mut norm = Vec::with_capacity(n);
+    for &length in lengths {
+        norm.push(1.5 * (0.25 + 0.75 * length as f64 / mean));
+    }
+    let mut at = 0usize;
+    for _ in 0..queries {
+        if at == rows.len() { return false; }
+        let terms = rows[at] as usize;
+        at += 1;
+        if terms > 4096 { return false; }
+        let mut score = vec![0.0f64; n];
+        for _ in 0..terms {
+            if rows.len() - at < 3 { return false; }
+            let count = rows[at] as usize;
+            let bits = rows[at+1] as u64 | ((rows[at+2] as u64) << 32);
+            let idf = f64::from_bits(bits);
+            at += 3;
+            if !idf.is_finite() || idf.abs() > 16.0 { return false; }
+            if count > n || 2*count > rows.len() - at { return false; }
+            for pair in rows[at..at+2*count].chunks_exact(2) {
+                let doc = pair[0] as usize;
+                if doc >= n || pair[1] == 0 || pair[1] > lengths[doc] { return false; }
+                let tf = pair[1] as f64;
+                score[doc] += idf * (tf * 2.5 / (tf + norm[doc]));
+            }
+            at += 2*count;
+        }
+        for x in score { out.extend_from_slice(&x.to_bits().to_le_bytes()); }
+    }
+    at == rows.len()
+}
+
+pub fn run(op: u32, a: &[u32], b: &[u32], out: &mut Vec<u8>) -> bool {
+    if op == 13 { return layers(a, b, out); }
+    if op == 14 { return scores(a, b, out); }
+    false
+}
